@@ -1248,7 +1248,7 @@ export default function InventoryPage() {
             </div>
             <div className="modal-body">
               <div className="form-grid">
-                {[
+                {([
                   ["stock_number", "Stock Number"], ["barcode", "Barcode"], ["vin", "VIN / Chassis"],
                   ["engine_number", "Engine Number"], ["make", "Make"], ["model", "Model"], ["trim", "Trim / Variant"],
                   ["year", "Model Year"], ["mileage", "Mileage (km)"], ["colour", "Exterior Colour"],
