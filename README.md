@@ -1,17 +1,17 @@
 # SteveLips Auto — Dealership Web Portal (Next.js / TypeScript)
 
-Multi-tenant dealership operations web client consuming the SteveLips Auto Django REST API (`/api/v1/`).
+Standalone Next.js frontend for the SteveLips Auto dealership platform. It consumes the separate Django REST API (`/api/v1/`). Deploy this repository from its root directory on Vercel.
 
 ## Quickstart
 
 1. Ensure the backend API is running (`make run`) and optionally seed demo data (`make seed-demo`).
-2. Configure `NEXT_PUBLIC_API_URL` in `.env` (defaults to `http://localhost:8000/api/v1`).
+2. Configure `NEXT_PUBLIC_API_URL` in `.env` as your backend API base URL (for example, `https://YOUR-RAILWAY-DOMAIN/api/v1`). For local development, use `http://localhost:8000/api/v1`.
 3. Install dependencies and start the development server:
    ```bash
    npm install
    npm run dev
    ```
-4. Sign in at `http://localhost:3000/login` (demo account after `make seed-demo`: `owner@stevelipsauto.ng` / `DemoPass123!`).
+4. Sign in at `http://localhost:3000/login` (use the account created by your backend setup process)..
 
 ## Included modules
 
