@@ -131,11 +131,7 @@ export default function CustomersPage() {
   }, [activeTenantId, reloadKey]);
 
   useEffect(() => {
-    if (!activeTenantId || !selectedId) {
-      setActivities([]);
-      setTasks([]);
-      return;
-    }
+    if (!activeTenantId || !selectedId) return;
     let cancelled = false;
     async function loadCustomerHistory() {
       try {
