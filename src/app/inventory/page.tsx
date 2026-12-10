@@ -1274,7 +1274,7 @@ export default function InventoryPage() {
                     {branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name} ({branch.code})</option>)}
                   </select>
                 </div>
-                {[
+                {([
                   ["condition", "Condition", [["brand_new", "Brand New"], ["foreign_used", "Foreign Used"], ["nigerian_used", "Nigerian Used"]]],
                   ["transmission", "Transmission", [["automatic", "Automatic"], ["manual", "Manual"], ["cvt", "CVT"], ["dct", "Dual-Clutch"], ["other", "Other"]]],
                   ["fuel_type", "Fuel Type", [["petrol", "Petrol"], ["diesel", "Diesel"], ["hybrid", "Hybrid"], ["electric", "Electric"], ["cng", "CNG"], ["other", "Other"]]],
