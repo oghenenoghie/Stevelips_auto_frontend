@@ -12,7 +12,7 @@ import type {
 } from "@/lib/types";
 
 export default function AdminPage() {
-  const { activeTenantId, activeMembership, user } = useAuth();
+  const { activeTenantId, activeMembership } = useAuth();
   const [branches, setBranches] = useState<Branch[]>([]);
   const [memberships, setMemberships] = useState<TenantMembership[]>([]);
   const [auditEvents, setAuditEvents] = useState<AuditEvent[]>([]);
@@ -232,6 +232,7 @@ export default function AdminPage() {
                         <th>Staff Email</th>
                         <th>Role</th>
                         <th>Branch Scope</th>
+                        {activeMembership?.role === "owner" && <th>Actions</th>}
                       </tr>
                     </thead>
                     <tbody>
@@ -244,6 +245,13 @@ export default function AdminPage() {
                           <td className="topbar-sub">
                             {m.all_branches ? "All branches" : `${m.assigned_branch_ids.length} assigned`}
                           </td>
+                          {activeMembership?.role === "owner" && (
+                            <td>
+                              <button type="button" className="btn btn-secondary btn-sm" onClick={() => openMembershipEditor(m)}>
+                                Manage
+                              </button>
+                            </td>
+                          )}
                         </tr>
                       ))}
                     </tbody>
