@@ -938,3 +938,43 @@ table.data-table {
     flex-wrap: wrap;
   }
 }
+
+
+/* Sales invoice/order capture is optimized for narrow mobile viewports. */
+.sales-order-modal {
+  max-width: 760px;
+  width: min(760px, 96vw);
+}
+.sales-order-grid .field,
+.sales-order-grid .input,
+.sales-order-grid .select {
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 620px) {
+  .modal-backdrop {
+    padding: 8px;
+    align-items: end;
+  }
+  .sales-order-modal {
+    width: 100%;
+    max-width: none;
+    max-height: 94dvh;
+    border-radius: 16px 16px 10px 10px;
+  }
+  .sales-order-modal .modal-header,
+  .sales-order-modal .modal-body,
+  .sales-order-modal .modal-footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .sales-order-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sales-order-modal .modal-footer {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg-surface);
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+}
