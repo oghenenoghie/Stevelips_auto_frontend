@@ -548,7 +548,7 @@ export default function InventoryPage() {
   return (
     <AppShell
       title="Vehicle Inventory"
-      subtitle="Search, scan car barcodes, print key tags, and manage dealership stock"
+      subtitle="Search, scan vehicle QR codes, print QR tags, and manage dealership stock"
       actions={
         <div style={{ display: "flex", gap: 8 }}>
           <button
@@ -636,7 +636,7 @@ export default function InventoryPage() {
             id="inventory-search"
             type="search"
             className="input"
-            placeholder="Filter by barcode, VIN, stock #, make..."
+            placeholder="Filter by QR code, VIN, stock #, make..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -653,7 +653,7 @@ export default function InventoryPage() {
             <table className="data-table">
               <thead>
                 <tr>
-                  <th>Stock # / Barcode / VIN</th>
+                  <th>Stock # / QR Code / VIN</th>
                   <th>Vehicle</th>
                   <th>Branch</th>
                   <th>Status</th>
@@ -785,7 +785,7 @@ export default function InventoryPage() {
                   className="btn btn-secondary"
                   onClick={() => void startCameraScanner()}
                 >
-                  Open Camera Barcode Scanner
+                  Open Camera QR Scanner
                 </button>
               )}
 
@@ -1350,7 +1350,7 @@ export default function InventoryPage() {
                   />
                 </div>
                 <div className="field">
-                  <label htmlFor="veh-barcode">Barcode (optional — auto-generated)</label>
+                  <label htmlFor="veh-barcode">QR Code Value (optional — auto-generated)</label>
                   <input
                     id="veh-barcode"
                     className="input mono"
