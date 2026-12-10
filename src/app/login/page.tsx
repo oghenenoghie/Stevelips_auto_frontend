@@ -8,8 +8,8 @@ import { ApiError } from "@/lib/api";
 export default function LoginPage() {
   const { user, readiness, login } = useAuth();
   const router = useRouter();
-  const [email, setEmail] = useState("owner@stevelipsauto.ng");
-  const [password, setPassword] = useState("DemoPass123!");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -88,7 +88,7 @@ export default function LoginPage() {
             <span>
               {dbOnline
                 ? `Backend Connected · ${dbCheck.provider.toUpperCase()} (${dbCheck.latency_ms}ms)`
-                : "Backend API unreachable — start Django on port 8000"}
+                : "Checking backend connection…"}
             </span>
           </div>
         </div>
@@ -141,13 +141,10 @@ export default function LoginPage() {
             {submitting ? "Signing in..." : "Sign in"}
           </button>
 
-          <div className="demo-box">
-            <strong>Local / Staging Demo Account:</strong> Run{" "}
-            <span className="mono">make seed-demo</span> in the repository root, then sign in with{" "}
-            <span className="mono">owner@stevelipsauto.ng</span> /{" "}
-            <span className="mono">DemoPass123!</span>.
-          </div>
-        </form>
+          <p className="topbar-sub" style={{ marginTop: 8 }}>
+            Use the staff account created by your dealership administrator. Demo credentials are
+            not provided on the production sign-in page.
+          </p>       </form>
       </section>
     </div>
   );
