@@ -72,6 +72,10 @@ export default function SalesPage() {
 
   const [orderForm, setOrderForm] = useState({
     customer: "",
+    customer_name: "",
+    customer_phone: "",
+    customer_email: "",
+    customer_city: "",
     vehicle: "",
     reservation: "",
     order_number: "",
@@ -254,6 +258,13 @@ export default function SalesPage() {
         method: "POST",
         body: JSON.stringify({
           ...orderForm,
+          customer: orderForm.customer || null,
+          customer_details: orderForm.customer ? undefined : {
+            full_name: orderForm.customer_name,
+            phone: orderForm.customer_phone,
+            email: orderForm.customer_email,
+            city: orderForm.customer_city,
+          },
           reservation: orderForm.reservation || null,
         }),
       });
@@ -787,19 +798,27 @@ export default function SalesPage() {
 
       {showOrderModal && (
         <div className="modal-backdrop" role="dialog" aria-modal="true">
-          <form className="modal" onSubmit={handleCreateOrder}>
+          <form className="modal sales-order-modal" onSubmit={handleCreateOrder}>
             <div className="modal-header">
               <h3>New Sales Order</h3>
               <button type="button" className="btn btn-secondary btn-sm" onClick={() => setShowOrderModal(false)}>Close</button>
             </div>
             <div className="modal-body">
-              <div className="form-grid">
+              <p className="topbar-sub">Choose an existing customer or enter their details here. New customer details are automatically saved to the Customers register when the invoice/order is created.</p>
+              <div className="form-grid sales-order-grid">
                 <div className="field">
-                  <label>Customer</label>
-                  <select className="select" required value={orderForm.customer} onChange={(e) => setOrderForm({ ...orderForm, customer: e.target.value })}>
-                    {customers.map((c) => <option key={c.id} value={c.id}>{c.full_name}</option>)}
+                  <label>Existing Customer (Optional)</label>
+                  <select className="select" value={orderForm.customer} onChange={(e) => setOrderForm({ ...orderForm, customer: e.target.value })}>
+                    <option value="">Create customer from details below</option>
+                    {customers.map((c) => <option key={c.id} value={c.id}>{c.full_name} · {c.phone}</option>)}
                   </select>
                 </div>
+                {!orderForm.customer && <>
+                  <div className="field"><label>Customer Full Name</label><input className="input" required value={orderForm.customer_name} onChange={(e) => setOrderForm({ ...orderForm, customer_name: e.target.value })} /></div>
+                  <div className="field"><label>Phone Number</label><input className="input" required type="tel" inputMode="tel" value={orderForm.customer_phone} onChange={(e) => setOrderForm({ ...orderForm, customer_phone: e.target.value })} /></div>
+                  <div className="field"><label>Email (Optional)</label><input className="input" type="email" value={orderForm.customer_email} onChange={(e) => setOrderForm({ ...orderForm, customer_email: e.target.value })} /></div>
+                  <div className="field"><label>City (Optional)</label><input className="input" value={orderForm.customer_city} onChange={(e) => setOrderForm({ ...orderForm, customer_city: e.target.value })} /></div>
+                </>}
                 <div className="field">
                   <label>Vehicle</label>
                   <select className="select" required value={orderForm.vehicle} onChange={(e) => setOrderForm({ ...orderForm, vehicle: e.target.value })}>
