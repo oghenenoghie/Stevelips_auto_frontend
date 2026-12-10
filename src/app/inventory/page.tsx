@@ -198,7 +198,7 @@ export default function InventoryPage() {
       .BarcodeDetector;
     if (!ctor || !navigator.mediaDevices?.getUserMedia) {
       setCameraNotice(
-        "Live camera barcode detection requires Chrome/Edge with camera permission. You can scan with a USB/Bluetooth barcode scanner or type the code below."
+        "Live QR scanning requires a supported browser and camera permission. You can also enter the QR value or stock number below."
       );
       return;
     }
@@ -561,7 +561,7 @@ export default function InventoryPage() {
               setScanModalOpen(true);
             }}
           >
-            Scan Barcode
+            Scan QR Code
           </button>
           <button
             id="btn-add-vehicle"
@@ -592,10 +592,10 @@ export default function InventoryPage() {
         >
           <div style={{ flex: "1 1 280px" }}>
             <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 4 }}>
-              Quick Barcode / VIN Lookup (USB Scanner Ready)
+              Quick QR Code / VIN Lookup
             </div>
             <div className="topbar-sub">
-              Scan a vehicle&apos;s Code 128 tag, door-jamb VIN barcode, or enter its stock number to
+              Scan a vehicle QR label or enter its stock number to
               retrieve full car specifications, inspection, valuation, and movement history.
             </div>
           </div>
@@ -702,7 +702,7 @@ export default function InventoryPage() {
                             className="btn btn-secondary btn-sm"
                             onClick={() => void lookupVehicleByCode(v.barcode)}
                           >
-                            Barcode &amp; Info
+                            QR Code &amp; Info
                           </button>
                           <button
                             type="button"
@@ -741,7 +741,7 @@ export default function InventoryPage() {
         >
           <div className="modal">
             <div className="modal-header">
-              <h3>Scan Vehicle Barcode</h3>
+              <h3>Scan Vehicle QR Code</h3>
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
@@ -798,7 +798,7 @@ export default function InventoryPage() {
               >
                 <div className="field">
                   <label htmlFor="modal-barcode-input">
-                    Barcode, VIN, or Stock Number (USB Scanner / Manual)
+                    QR Value, VIN, or Stock Number (Manual)
                   </label>
                   <input
                     id="modal-barcode-input"
@@ -852,7 +852,7 @@ export default function InventoryPage() {
               </button>
             </div>
             <div className="modal-body" style={{ display: "grid", gap: 16 }}>
-              {/* Scannable Code 128B Barcode Card */}
+              {/* Scannable Vehicle QR Code */}
               <div
                 style={{
                   display: "flex",
@@ -867,7 +867,7 @@ export default function InventoryPage() {
                 }}
               >
                 <div style={{ background: "#fff", padding: 8, borderRadius: 6 }}>
-                  <BarcodeSvg value={dossier.vehicle.barcode} height={54} />
+                  <BarcodeSvg value={dossier.vehicle.barcode} vehicleId={dossier.vehicle.id} />
                 </div>
                 <div style={{ display: "grid", gap: 6, minWidth: 200 }}>
                   <div>
@@ -894,6 +894,7 @@ export default function InventoryPage() {
                       className="btn btn-primary btn-sm"
                       onClick={() =>
                         printVehicleBarcodeLabel({
+                          vehicleId: dossier.vehicle.id,
                           barcode: dossier.vehicle.barcode,
                           title: `${dossier.vehicle.year} ${dossier.vehicle.make} ${dossier.vehicle.model} ${dossier.vehicle.trim}`.trim(),
                           stockNumber: dossier.vehicle.stock_number,
@@ -909,7 +910,7 @@ export default function InventoryPage() {
                         })
                       }
                     >
-                      Print Barcode Tag
+                      Print QR Code Tag
                     </button>
                     {NEXT_STATUS[dossier.vehicle.status] && (
                       <button
