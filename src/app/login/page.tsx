@@ -144,7 +144,8 @@ export default function LoginPage() {
           <p className="topbar-sub" style={{ marginTop: 8 }}>
             Use the staff account created by your dealership administrator. Demo credentials are
             not provided on the production sign-in page.
-          </p>       </form>
+          </p>
+        </form>
       </section>
     </div>
   );
