@@ -582,12 +582,6 @@ export default function FinancePage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Branch</label>
-                  <select className="select" required value={paymentForm.branch} onChange={(e) => setPaymentForm({ ...paymentForm, branch: e.target.value })}>
-                    {branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
-                  </select>
-                </div>
-                <div className="field">
                   <label>Customer</label>
                   <select className="select" required value={paymentForm.customer} onChange={(e) => setPaymentForm({ ...paymentForm, customer: e.target.value })}>
                     {customers.map((c) => <option key={c.id} value={c.id}>{c.full_name}</option>)}
@@ -639,12 +633,6 @@ export default function FinancePage() {
             </div>
             <div className="modal-body">
               <div className="form-grid">
-                <div className="field">
-                  <label>Branch</label>
-                  <select className="select" required value={expenseForm.branch} onChange={(e) => setExpenseForm({ ...expenseForm, branch: e.target.value })}>
-                    {branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
-                  </select>
-                </div>
                 <div className="field">
                   <label>Category</label>
                   <select className="select" required value={expenseForm.category} onChange={(e) => setExpenseForm({ ...expenseForm, category: e.target.value })}>
