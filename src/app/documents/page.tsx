@@ -5,9 +5,12 @@ import { AppShell } from "@/components/AppShell";
 import { useAuth } from "@/context/AuthContext";
 import { apiRequest, statusTone } from "@/lib/api";
 import type {
+  Customer,
   DocumentRecord,
   NotificationItem,
   PaginatedResponse,
+  SalesOrder,
+  Vehicle,
 } from "@/lib/types";
 
 export default function DocumentsAndInboxPage() {
@@ -15,6 +18,9 @@ export default function DocumentsAndInboxPage() {
   const [tab, setTab] = useState<"documents" | "notifications">("documents");
   const [documents, setDocuments] = useState<DocumentRecord[]>([]);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [salesOrders, setSalesOrders] = useState<SalesOrder[]>([]);
+  const [customers, setCustomers] = useState<Customer[]>([]);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -45,13 +51,19 @@ export default function DocumentsAndInboxPage() {
 
     async function fetchAll() {
       try {
-        const [docR, notifR] = await Promise.all([
+        const [docR, notifR, orderR, customerR, vehicleR] = await Promise.all([
           apiRequest<PaginatedResponse<DocumentRecord>>("/documents/"),
           apiRequest<PaginatedResponse<NotificationItem>>("/notifications/"),
+          apiRequest<PaginatedResponse<SalesOrder>>("/sales/orders/").catch(() => ({ results: [] as SalesOrder[] })),
+          apiRequest<PaginatedResponse<Customer>>("/customers/customers/").catch(() => ({ results: [] as Customer[] })),
+          apiRequest<PaginatedResponse<Vehicle>>("/inventory/vehicles/").catch(() => ({ results: [] as Vehicle[] })),
         ]);
         if (cancelled) return;
         setDocuments(docR.results);
         setNotifications(notifR.results);
+        setSalesOrders(orderR.results);
+        setCustomers(customerR.results);
+        setVehicles(vehicleR.results);
         setError(null);
       } catch (err) {
         if (!cancelled) {
@@ -67,6 +79,23 @@ export default function DocumentsAndInboxPage() {
       cancelled = true;
     };
   }, [activeTenantId, reloadKey]);
+
+  function linkedRecordLabel(doc: DocumentRecord): string {
+    if (!doc.resource_id || !doc.resource_type) return "Unlinked";
+    if (doc.resource_type === "SalesOrder") {
+      const order = salesOrders.find((item) => item.id === doc.resource_id);
+      return order ? `Order ${order.order_number}` : "Sales order";
+    }
+    if (doc.resource_type === "Customer") {
+      const customer = customers.find((item) => item.id === doc.resource_id);
+      return customer ? customer.full_name : "Customer";
+    }
+    if (doc.resource_type === "Vehicle") {
+      const vehicle = vehicles.find((item) => item.id === doc.resource_id);
+      return vehicle ? `${vehicle.year} ${vehicle.make} ${vehicle.model} · ${vehicle.stock_number}` : "Vehicle";
+    }
+    return doc.resource_type;
+  }
 
   async function handleUploadDocument(e: React.FormEvent) {
     e.preventDefault();
@@ -219,6 +248,7 @@ export default function DocumentsAndInboxPage() {
                   <tr>
                     <th>Title / File</th>
                     <th>Category</th>
+                    <th>Linked Record</th>
                     <th>Status</th>
                     <th>Uploaded By</th>
                     <th className="text-right">Size</th>
@@ -235,6 +265,7 @@ export default function DocumentsAndInboxPage() {
                       <td style={{ textTransform: "capitalize" }}>
                         {doc.category.replace("_", " ")}
                       </td>
+                      <td>{linkedRecordLabel(doc)}</td>
                       <td>
                         <span className={`badge ${statusTone(doc.status)}`}>{doc.status}</span>
                       </td>
@@ -337,6 +368,58 @@ export default function DocumentsAndInboxPage() {
                     <option value="other">Other</option>
                   </select>
                 </div>
+                <div className="field">
+                  <label>Attach To</label>
+                  <select
+                    className="select"
+                    value={uploadForm.resource_type}
+                    onChange={(e) => setUploadForm({ ...uploadForm, resource_type: e.target.value, resource_id: "" })}
+                  >
+                    <option value="">No linked record</option>
+                    <option value="SalesOrder">Sales Order / Invoice</option>
+                    <option value="Customer">Customer</option>
+                    <option value="Vehicle">Vehicle</option>
+                  </select>
+                </div>
+                {uploadForm.resource_type === "SalesOrder" && (
+                  <div className="field">
+                    <label>Sales Order</label>
+                    <select className="select" required value={uploadForm.resource_id} onChange={(e) => setUploadForm({ ...uploadForm, resource_id: e.target.value })}>
+                      <option value="">Select sales order</option>
+                      {salesOrders.map((order) => (
+                        <option key={order.id} value={order.id}>
+                          {order.order_number} · {order.currency} {order.net_total} · {order.status}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+                {uploadForm.resource_type === "Customer" && (
+                  <div className="field">
+                    <label>Customer</label>
+                    <select className="select" required value={uploadForm.resource_id} onChange={(e) => setUploadForm({ ...uploadForm, resource_id: e.target.value })}>
+                      <option value="">Select customer</option>
+                      {customers.map((customer) => (
+                        <option key={customer.id} value={customer.id}>
+                          {customer.full_name} · {customer.phone}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+                {uploadForm.resource_type === "Vehicle" && (
+                  <div className="field">
+                    <label>Vehicle</label>
+                    <select className="select" required value={uploadForm.resource_id} onChange={(e) => setUploadForm({ ...uploadForm, resource_id: e.target.value })}>
+                      <option value="">Select vehicle</option>
+                      {vehicles.map((vehicle) => (
+                        <option key={vehicle.id} value={vehicle.id}>
+                          {vehicle.year} {vehicle.make} {vehicle.model} · {vehicle.stock_number}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
                 <div className="field">
                   <label>File (PDF / JPEG / PNG / WebP, max 15 MB)</label>
                   <input
