@@ -13,8 +13,8 @@ const NAV_ITEMS = [
   { href: "/procurement", label: "Procurement & Inspections" },
   { href: "/customers", label: "Customer Management" },
   { href: "/sales", label: "CRM & Sales" },
-  { href: "/finance", label: "Payments & Receipts" },
-  { href: "/documents", label: "Documents & Inbox" },
+  { href: "/finance", label: "Invoices, Payments & Receipts" },
+  { href: "/documents", label: "Invoice Uploads & Documents" },
   { href: "/admin", label: "Organisation & Staff" },
 ];
 
