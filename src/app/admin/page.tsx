@@ -160,6 +160,7 @@ export default function AdminPage() {
                       <tr>
                         <th>Staff Email</th>
                         <th>Role</th>
+                        <th>Record Access</th>
                         {activeMembership?.role === "owner" && <th>Actions</th>}
                       </tr>
                     </thead>
