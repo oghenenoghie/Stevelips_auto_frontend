@@ -154,7 +154,7 @@ export default function AdminPage() {
                 <span className="topbar-sub">{memberships.length} members</span>
               </div>
               {memberships.length === 0 ? (
-                <div className="empty-state">Requires Owner, Branch Manager, or Auditor role.</div>
+                <div className="empty-state">Requires Owner or Auditor role.</div>
               ) : (
                 <div className="table-wrap">
                   <table className="data-table">
@@ -263,18 +263,6 @@ export default function AdminPage() {
                   <span className="topbar-sub">Staff access applies across all dealership records.</span>
                 </div>
               </div>
-onChange={(e) => setMembershipForm((current) => ({
-                            ...current,
-                            branch_ids: e.target.checked
-                              ? [...current.branch_ids, branch.id]
-                              : current.branch_ids.filter((id) => id !== branch.id),
-                          }))}
-                        /> {branch.name} ({branch.code})
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
             <div className="modal-footer">
               <button type="button" className="btn btn-secondary" onClick={() => setEditingMembership(null)}>Cancel</button>
