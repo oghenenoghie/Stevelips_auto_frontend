@@ -5,7 +5,6 @@ import { AppShell } from "@/components/AppShell";
 import { useAuth } from "@/context/AuthContext";
 import { apiRequest, statusTone } from "@/lib/api";
 import type {
-  Branch,
   DocumentRecord,
   NotificationItem,
   PaginatedResponse,
@@ -16,7 +15,6 @@ export default function DocumentsAndInboxPage() {
   const [tab, setTab] = useState<"documents" | "notifications">("documents");
   const [documents, setDocuments] = useState<DocumentRecord[]>([]);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
-  const [branches, setBranches] = useState<Branch[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -27,7 +25,6 @@ export default function DocumentsAndInboxPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
   const [uploadForm, setUploadForm] = useState({
-    branch: "",
     category: "customs_duty",
     resource_type: "Vehicle",
     resource_id: "",
@@ -48,16 +45,13 @@ export default function DocumentsAndInboxPage() {
 
     async function fetchAll() {
       try {
-        const [docR, notifR, brR] = await Promise.all([
+        const [docR, notifR] = await Promise.all([
           apiRequest<PaginatedResponse<DocumentRecord>>("/documents/"),
           apiRequest<PaginatedResponse<NotificationItem>>("/notifications/"),
-          apiRequest<PaginatedResponse<Branch>>("/organization/branches/"),
         ]);
         if (cancelled) return;
         setDocuments(docR.results);
         setNotifications(notifR.results);
-        setBranches(brR.results);
-        setUploadForm((p) => ({ ...p, branch: p.branch || brR.results[0]?.id || "" }));
         setError(null);
       } catch (err) {
         if (!cancelled) {
@@ -89,7 +83,6 @@ export default function DocumentsAndInboxPage() {
       }>("/documents/presign-upload/", {
         method: "POST",
         body: JSON.stringify({
-          branch: uploadForm.branch || null,
           category: uploadForm.category,
           resource_type: uploadForm.resource_type,
           resource_id: uploadForm.resource_id,
@@ -172,8 +165,8 @@ export default function DocumentsAndInboxPage() {
 
   return (
     <AppShell
-      title="Private Documents & Notifications"
-      subtitle="Tenant-scoped S3/R2 presigned documents and async dealership notifications"
+      title="Invoice Uploads & Documents"
+      subtitle="Central file register for invoices and supporting records, with secure uploads and notifications"
       actions={
         <div style={{ display: "flex", gap: 8 }}>
           <button
@@ -337,16 +330,11 @@ export default function DocumentsAndInboxPage() {
                     <option value="vehicle_image">Vehicle Image</option>
                     <option value="vehicle_title">Vehicle Title</option>
                     <option value="inspection_photo">Inspection Photo</option>
+                    <option value="invoice">Invoice Upload</option>
                     <option value="sales_receipt">Sales Receipt</option>
                     <option value="handover_form">Handover Form</option>
                     <option value="customer_id">Customer ID</option>
                     <option value="other">Other</option>
-                  </select>
-                </div>
-                <div className="field">
-                  <label>Branch</label>
-                  <select className="select" value={uploadForm.branch} onChange={(e) => setUploadForm({ ...uploadForm, branch: e.target.value })}>
-                    {branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
                   </select>
                 </div>
                 <div className="field">
