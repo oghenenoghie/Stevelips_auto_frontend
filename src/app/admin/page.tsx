@@ -100,8 +100,8 @@ export default function AdminPage() {
     setEditingMembership(membership);
     setMembershipForm({
       role: membership.role,
-      all_branches: membership.all_branches,
-      branch_ids: membership.assigned_branch_ids,
+      all_branches: true,
+      branch_ids: [],
       is_active: membership.is_active,
     });
   }
@@ -153,14 +153,11 @@ export default function AdminPage() {
   return (
     <AppShell
       title="Organisation, Staff & Audit"
-      subtitle="Manage dealership branches, staff access, and the immutable audit trail"
+      subtitle="Manage staff access and the immutable audit trail"
       actions={
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           {activeMembership?.role === "owner" && (
             <>
-              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setShowBranchModal(true)}>
-                + Branch
-              </button>
               <button type="button" className="btn btn-primary btn-sm" onClick={() => setShowStaffModal(true)}>
                 + Add Staff
               </button>
@@ -179,43 +176,7 @@ export default function AdminPage() {
       ) : (
         <>
           <section className="panel-grid">
-            <article className="panel">
-              <div className="panel-header">
-                <h2>Dealership Branches</h2>
-                <span className="topbar-sub">{branches.length} branches</span>
-              </div>
-              <div className="table-wrap">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Code</th>
-                      <th>Branch Name</th>
-                      <th>Location</th>
-                      <th>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {branches.map((b) => (
-                      <tr key={b.id}>
-                        <td className="mono">{b.code}</td>
-                        <td>
-                          <strong>{b.name}</strong>
-                          {b.is_headquarters && (
-                            <span className="topbar-sub" style={{ marginLeft: 8 }}>HQ</span>
-                          )}
-                        </td>
-                        <td>{[b.city, b.state].filter(Boolean).join(", ") || "—"}</td>
-                        <td>
-                          <span className={`badge ${b.is_active ? "badge-success" : "badge-neutral"}`}>
-                            {b.is_active ? "active" : "inactive"}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </article>
+            
 
             <article className="panel">
               <div className="panel-header">
@@ -231,7 +192,6 @@ export default function AdminPage() {
                       <tr>
                         <th>Staff Email</th>
                         <th>Role</th>
-                        <th>Branch Scope</th>
                         {activeMembership?.role === "owner" && <th>Actions</th>}
                       </tr>
                     </thead>
@@ -242,9 +202,7 @@ export default function AdminPage() {
                           <td>
                             <span className="badge badge-info">{m.role.replace("_", " ")}</span>
                           </td>
-                          <td className="topbar-sub">
-                            {m.all_branches ? "All branches" : `${m.assigned_branch_ids.length} assigned`}
-                          </td>
+                          <td className="topbar-sub">All dealership records</td>
                           {activeMembership?.role === "owner" && (
                             <td>
                               <button type="button" className="btn btn-secondary btn-sm" onClick={() => openMembershipEditor(m)}>
@@ -355,19 +313,10 @@ export default function AdminPage() {
                 </div>
                 <div className="field">
                   <label><input type="checkbox" checked={membershipForm.is_active} onChange={(e) => setMembershipForm((current) => ({ ...current, is_active: e.target.checked }))} /> Active membership</label>
-                  <label><input type="checkbox" checked={membershipForm.all_branches} onChange={(e) => setMembershipForm((current) => ({ ...current, all_branches: e.target.checked, branch_ids: e.target.checked ? [] : current.branch_ids }))} /> Access to all branches</label>
+                  <span className="topbar-sub">Staff access applies across all dealership records.</span>
                 </div>
               </div>
-              {!membershipForm.all_branches && (
-                <div className="field" style={{ marginTop: 16 }}>
-                  <label>Assigned branches</label>
-                  <div className="form-grid">
-                    {branches.map((branch) => (
-                      <label key={branch.id}>
-                        <input
-                          type="checkbox"
-                          checked={membershipForm.branch_ids.includes(branch.id)}
-                          onChange={(e) => setMembershipForm((current) => ({
+onChange={(e) => setMembershipForm((current) => ({
                             ...current,
                             branch_ids: e.target.checked
                               ? [...current.branch_ids, branch.id]
