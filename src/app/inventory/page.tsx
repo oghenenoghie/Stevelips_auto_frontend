@@ -904,10 +904,6 @@ export default function InventoryPage() {
                             dossier.vehicle.asking_price,
                             dossier.vehicle.currency
                           ),
-                          branchName:
-                            dossier.vehicle.branch_name ||
-                            branchById.get(dossier.vehicle.branch_id) ||
-                            "",
                         })
                       }
                     >
