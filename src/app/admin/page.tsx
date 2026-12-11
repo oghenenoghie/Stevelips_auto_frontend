@@ -24,7 +24,6 @@ export default function AdminPage() {
   const [membershipForm, setMembershipForm] = useState({
     role: "sales_rep",
     all_branches: true,
-    branch_ids: [] as string[],
     is_active: true,
   });
   const [savingMembership, setSavingMembership] = useState(false);
@@ -71,7 +70,6 @@ export default function AdminPage() {
     setMembershipForm({
       role: membership.role,
       all_branches: true,
-      branch_ids: [],
       is_active: membership.is_active,
     });
   }
