@@ -294,12 +294,6 @@ export default function CustomersPage() {
                 <option value="business">Business / Corporate</option>
               </select>
             </label>
-            <label>Branch
-              <select required value={customerForm.branch} onChange={(e) => setCustomerForm({ ...customerForm, branch: e.target.value })}>
-                <option value="">Select branch</option>
-                {branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}
-              </select>
-            </label>
             <label>Reference code
               <input required value={customerForm.reference_code} onChange={(e) => setCustomerForm({ ...customerForm, reference_code: e.target.value })} />
             </label>
