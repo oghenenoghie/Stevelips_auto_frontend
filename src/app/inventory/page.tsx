@@ -547,8 +547,6 @@ export default function InventoryPage() {
     }
   }
 
-  const branchById = new Map(branches.map((b) => [b.id, b.name]));
-
   return (
     <AppShell
       title="Vehicle Inventory"
@@ -659,7 +657,7 @@ export default function InventoryPage() {
                 <tr>
                   <th>Stock # / QR Code / VIN</th>
                   <th>Vehicle</th>
-                  <th>Branch</th>
+
                   <th>Status</th>
                   <th className="text-right">Landed Cost</th>
                   <th className="text-right">Asking Price</th>
@@ -691,7 +689,7 @@ export default function InventoryPage() {
                           {v.colour || "—"} · {v.mileage.toLocaleString()} km
                         </div>
                       </td>
-                      <td>{v.branch_name || branchById.get(v.branch_id) || "—"}</td>
+
                       <td>
                         <span className={`badge ${statusTone(v.status)}`}>{v.status}</span>
                       </td>
@@ -843,8 +841,7 @@ export default function InventoryPage() {
                   {dossier.vehicle.trim}
                 </h3>
                 <div className="topbar-sub">
-                  Matched by <strong>{dossier.matched_by.replace("_", " ")}</strong> ·{" "}
-                  {dossier.vehicle.branch_name || branchById.get(dossier.vehicle.branch_id) || "—"}
+                  Matched by <strong>{dossier.matched_by.replace("_", " ")}</strong>
                 </div>
               </div>
               <button
