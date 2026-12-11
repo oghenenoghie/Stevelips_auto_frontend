@@ -1269,12 +1269,6 @@ export default function InventoryPage() {
                     />
                   </div>
                 ))}
-                <div className="field">
-                  <label htmlFor="edit-branch">Branch</label>
-                  <select id="edit-branch" className="select" value={editForm.branch || ""} onChange={(event) => setEditForm((current) => ({ ...current, branch: event.target.value }))}>
-                    {branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name} ({branch.code})</option>)}
-                  </select>
-                </div>
                 {([
                   ["condition", "Condition", [["brand_new", "Brand New"], ["foreign_used", "Foreign Used"], ["nigerian_used", "Nigerian Used"]]],
                   ["transmission", "Transmission", [["automatic", "Automatic"], ["manual", "Manual"], ["cvt", "CVT"], ["dct", "Dual-Clutch"], ["other", "Other"]]],
@@ -1322,22 +1316,6 @@ export default function InventoryPage() {
             </div>
             <div className="modal-body">
               <div className="form-grid">
-                <div className="field">
-                  <label htmlFor="veh-branch">Branch</label>
-                  <select
-                    id="veh-branch"
-                    className="select"
-                    required
-                    value={form.branch}
-                    onChange={(e) => setForm({ ...form, branch: e.target.value })}
-                  >
-                    {branches.map((b) => (
-                      <option key={b.id} value={b.id}>
-                        {b.name} ({b.code})
-                      </option>
-                    ))}
-                  </select>
-                </div>
                 <div className="field">
                   <label htmlFor="veh-stock">Stock Number</label>
                   <input
