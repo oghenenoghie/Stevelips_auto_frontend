@@ -325,7 +325,6 @@ export default function DashboardPage() {
                     <tr>
                       <th>Order #</th>
                       <th>Vehicle</th>
-                      <th>Branch</th>
                       <th>Customer</th>
                       <th className="text-right">Net Sale</th>
                       <th className="text-right">Landed Cost</th>
@@ -341,7 +340,6 @@ export default function DashboardPage() {
                           <strong>{row.vehicle}</strong>
                           <div className="topbar-sub mono">{row.stock_number}</div>
                         </td>
-                        <td>{row.branch}</td>
                         <td>{row.customer}</td>
                         <td className="text-right mono">{formatMoney(row.net_sale_price, currency)}</td>
                         <td className="text-right mono">{formatMoney(row.landed_cost, currency)}</td>
