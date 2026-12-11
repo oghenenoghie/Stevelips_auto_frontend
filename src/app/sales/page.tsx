@@ -667,12 +667,6 @@ export default function SalesPage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Branch</label>
-                  <select className="select" required value={customerForm.branch} onChange={(e) => setCustomerForm({ ...customerForm, branch: e.target.value })}>
-                    {branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
-                  </select>
-                </div>
-                <div className="field">
                   <label>Reference Code</label>
                   <input className="input mono" required placeholder="CUST-2026-002" value={customerForm.reference_code} onChange={(e) => setCustomerForm({ ...customerForm, reference_code: e.target.value })} />
                 </div>
