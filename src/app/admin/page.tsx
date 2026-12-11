@@ -285,7 +285,7 @@ export default function AdminPage() {
                   <label>Role</label>
                   <select className="select" value={staffForm.role} onChange={(e) => setStaffForm({ ...staffForm, role: e.target.value })}>
                     <option value="owner">Dealership Owner</option>
-                    <option value="branch_manager">Branch Manager</option>
+                    <option value="branch_manager">Operations Manager</option>
                     <option value="inventory_officer">Inventory / Procurement Officer</option>
                     <option value="inspector">Inspector / Valuation Officer</option>
                     <option value="sales_rep">Sales Representative</option>
