@@ -640,12 +640,6 @@ export default function ProcurementPage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Branch</label>
-                  <select className="select" required value={acqForm.branch} onChange={(e) => setAcqForm({ ...acqForm, branch: e.target.value })}>
-                    {branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
-                  </select>
-                </div>
-                <div className="field">
                   <label>Supplier</label>
                   <select className="select" required value={acqForm.supplier} onChange={(e) => setAcqForm({ ...acqForm, supplier: e.target.value })}>
                     {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
