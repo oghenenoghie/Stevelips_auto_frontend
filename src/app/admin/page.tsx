@@ -170,7 +170,7 @@ export default function AdminPage() {
                           <td>
                             <span className="badge badge-info">{m.role.replace("_", " ")}</span>
                           </td>
-                          <td className="topbar-sub">All dealership records</td>
+                          <td className="topbar-sub">{m.all_branches ? "All dealership records" : "Legacy restricted access"}</td>
                           {activeMembership?.role === "owner" && (
                             <td>
                               <button type="button" className="btn btn-secondary btn-sm" onClick={() => openMembershipEditor(m)}>
