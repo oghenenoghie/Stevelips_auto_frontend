@@ -171,6 +171,10 @@ export default function InventoryPage() {
     setLookupError(null);
     setError(null);
     try {
+      if (/^https?:\/\//i.test(code) && /\/api\/v1\/public\/vehicles\//i.test(code)) {
+        window.location.assign(code);
+        return;
+      }
       const result = await apiRequest<VehicleBarcodeLookup>(
         `/inventory/vehicles/lookup-barcode/?code=${encodeURIComponent(code)}`
       );
