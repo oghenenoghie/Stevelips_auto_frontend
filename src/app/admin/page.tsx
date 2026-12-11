@@ -6,14 +6,12 @@ import { useAuth } from "@/context/AuthContext";
 import { apiRequest } from "@/lib/api";
 import type {
   AuditEvent,
-  Branch,
   PaginatedResponse,
   TenantMembership,
 } from "@/lib/types";
 
 export default function AdminPage() {
   const { activeTenantId, activeMembership } = useAuth();
-  const [branches, setBranches] = useState<Branch[]>([]);
   const [memberships, setMemberships] = useState<TenantMembership[]>([]);
   const [auditEvents, setAuditEvents] = useState<AuditEvent[]>([]);
   const [loading, setLoading] = useState(true);
@@ -21,7 +19,6 @@ export default function AdminPage() {
   const [notice, setNotice] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
 
-  const [showBranchModal, setShowBranchModal] = useState(false);
   const [showStaffModal, setShowStaffModal] = useState(false);
   const [editingMembership, setEditingMembership] = useState<TenantMembership | null>(null);
   const [membershipForm, setMembershipForm] = useState({
@@ -31,14 +28,6 @@ export default function AdminPage() {
     is_active: true,
   });
   const [savingMembership, setSavingMembership] = useState(false);
-
-  const [branchForm, setBranchForm] = useState({
-    name: "",
-    code: "",
-    city: "",
-    state: "",
-    is_headquarters: false,
-  });
 
   const [staffForm, setStaffForm] = useState({
     email: "",
@@ -54,13 +43,11 @@ export default function AdminPage() {
 
     async function fetchAdmin() {
       try {
-        const [branchR, memberR, auditR] = await Promise.all([
-          apiRequest<PaginatedResponse<Branch>>("/organization/branches/"),
+        const [memberR, auditR] = await Promise.all([
           apiRequest<PaginatedResponse<TenantMembership>>("/accounts/memberships/").catch(() => null),
           apiRequest<PaginatedResponse<AuditEvent>>("/audit/events/").catch(() => null),
         ]);
         if (cancelled) return;
-        setBranches(branchR.results);
         setMemberships(memberR?.results || []);
         setAuditEvents(auditR?.results || []);
         setError(null);
@@ -78,23 +65,6 @@ export default function AdminPage() {
       cancelled = true;
     };
   }, [activeTenantId, reloadKey]);
-
-  async function handleCreateBranch(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
-    try {
-      await apiRequest("/organization/branches/", {
-        method: "POST",
-        body: JSON.stringify(branchForm),
-      });
-      setShowBranchModal(false);
-      setBranchForm({ name: "", code: "", city: "", state: "", is_headquarters: false });
-      setNotice("Branch created.");
-      setReloadKey((k) => k + 1);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to create branch.");
-    }
-  }
 
   function openMembershipEditor(membership: TenantMembership) {
     setEditingMembership(membership);
@@ -265,29 +235,6 @@ export default function AdminPage() {
         </>
       )}
 
-      {showBranchModal && (
-        <div className="modal-backdrop" role="dialog" aria-modal="true">
-          <form className="modal" onSubmit={handleCreateBranch}>
-            <div className="modal-header">
-              <h3>Add Dealership Branch</h3>
-              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setShowBranchModal(false)}>Close</button>
-            </div>
-            <div className="modal-body">
-              <div className="form-grid">
-                <div className="field"><label>Branch Name</label><input className="input" required placeholder="Lekki Phase 1" value={branchForm.name} onChange={(e) => setBranchForm({ ...branchForm, name: e.target.value })} /></div>
-                <div className="field"><label>Branch Code</label><input className="input mono" required placeholder="LK1" value={branchForm.code} onChange={(e) => setBranchForm({ ...branchForm, code: e.target.value })} /></div>
-                <div className="field"><label>City</label><input className="input" value={branchForm.city} onChange={(e) => setBranchForm({ ...branchForm, city: e.target.value })} /></div>
-                <div className="field"><label>State</label><input className="input" value={branchForm.state} onChange={(e) => setBranchForm({ ...branchForm, state: e.target.value })} /></div>
-              </div>
-            </div>
-            <div className="modal-footer">
-              <button type="button" className="btn btn-secondary" onClick={() => setShowBranchModal(false)}>Cancel</button>
-              <button type="submit" className="btn btn-primary">Create Branch</button>
-            </div>
-          </form>
-        </div>
-      )}
-
       {editingMembership && (
         <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Manage staff access">
           <form className="modal" onSubmit={handleUpdateMembership}>
@@ -302,7 +249,7 @@ export default function AdminPage() {
                   <label htmlFor="membership-role">Dealership Role</label>
                   <select id="membership-role" className="select" value={membershipForm.role} onChange={(e) => setMembershipForm((current) => ({ ...current, role: e.target.value }))}>
                     <option value="owner">Dealership Owner</option>
-                    <option value="branch_manager">Branch Manager</option>
+                    
                     <option value="inventory_officer">Inventory / Procurement Officer</option>
                     <option value="inspector">Inspector / Valuation Officer</option>
                     <option value="sales_rep">Sales Representative</option>
