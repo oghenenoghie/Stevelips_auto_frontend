@@ -48,7 +48,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <h1>Every vehicle, branch, and naira reconciled in one ledger.</h1>
+          <h1>Every vehicle and naira reconciled in one ledger.</h1>
           <p>
             Multi-tenant dealership management covering acquisition landed costs, inspections,
             double-selling-safe reservations, idempotent payments, and immutable double-entry
@@ -57,8 +57,8 @@ export default function LoginPage() {
 
           <div className="login-highlights">
             <div className="login-highlight-item">
-              <strong>Strict Tenant &amp; Branch Isolation</strong>
-              <span>Membership-derived RBAC across inventory, sales, files, and exports.</span>
+              <strong>Secure Tenant Data Isolation</strong>
+              <span>Role-based access across inventory, sales, files, and exports.</span>
             </div>
             <div className="login-highlight-item">
               <strong>Immutable Accounting Ledger</strong>
