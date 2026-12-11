@@ -356,7 +356,7 @@ export default function DocumentsAndInboxPage() {
                 </div>
                 <div className="field">
                   <label>Category</label>
-                  <select className="select" value={uploadForm.category} onChange={(e) => setUploadForm({ ...uploadForm, category: e.target.value })}>
+                  <select className="select" value={uploadForm.category} onChange={(e) => setUploadForm({ ...uploadForm, category: e.target.value, resource_type: e.target.value === "invoice" ? "SalesOrder" : uploadForm.resource_type || "Vehicle", resource_id: "" })}>
                     <option value="customs_duty">Customs Duty</option>
                     <option value="vehicle_image">Vehicle Image</option>
                     <option value="vehicle_title">Vehicle Title</option>
