@@ -10,6 +10,7 @@ import type { NotificationItem, PaginatedResponse } from "@/lib/types";
 const NAV_ITEMS = [
   { href: "/", label: "Overview & Reports" },
   { href: "/inventory", label: "Vehicle Inventory" },
+  { href: "/stock-records", label: "Stock Records & Counts" },
   { href: "/procurement", label: "Procurement & Inspections" },
   { href: "/customers", label: "Customer Management" },
   { href: "/sales", label: "CRM & Sales" },

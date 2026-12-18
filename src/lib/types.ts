@@ -92,6 +92,9 @@ export interface Vehicle {
   fuel_type: string;
   mileage: number;
   colour: string;
+  plate_number?: string;
+  key_count?: number;
+  location?: string;
   description?: string;
   status: string;
   currency: string;
@@ -648,4 +651,101 @@ export interface InvoiceRegisterRow {
   balance_due: string;
   voided_at: string | null;
   void_reason: string;
+}
+
+export interface VehicleCostRecord {
+  id: string;
+  cost_type: string;
+  description: string;
+  vendor: string;
+  amount: string;
+  incurred_date: string;
+  reference: string;
+  recorded_by_name: string;
+  is_void: boolean;
+  void_reason: string;
+}
+
+export interface VehicleCostSummary {
+  currency: string;
+  intake_cost: string;
+  additional_costs: string;
+  total_cost: string;
+  by_type: Record<string, string>;
+}
+
+export interface VehicleHistoryRecord {
+  id: string;
+  entry_type: string;
+  occurred_on: string;
+  description: string;
+  odometer: number | null;
+  recorded_by_name: string;
+}
+
+export interface DocumentChecklistRow {
+  vehicle_id: string;
+  stock_number: string;
+  vin: string;
+  description: string;
+  status: string;
+  branch_name: string;
+  present: string[];
+  missing: string[];
+}
+
+export interface DocumentChecklist {
+  required: string[];
+  vehicles_checked: number;
+  vehicles_incomplete: number;
+  results: DocumentChecklistRow[];
+}
+
+export interface StockCountSummary {
+  expected: number;
+  found: number;
+  missing: number;
+  not_checked: number;
+  unexpected_found: number;
+}
+
+export interface StockCountLineRow {
+  id: string;
+  vehicle_id: string;
+  stock_number: string;
+  vin: string;
+  description: string;
+  system_status: string;
+  system_branch: string;
+  expected: boolean;
+  result: "pending" | "found" | "missing";
+  note: string;
+}
+
+export interface StockCountRecord {
+  id: string;
+  reference_number: string;
+  branch_id: string;
+  branch_name: string;
+  status: "open" | "closed";
+  created_at: string;
+  closed_at: string | null;
+  summary: StockCountSummary;
+  lines?: StockCountLineRow[];
+}
+
+export interface StockAgingReport {
+  as_of: string;
+  buckets: Record<string, { count: number; total_cost: string }>;
+  results: {
+    vehicle_id: string;
+    stock_number: string;
+    description: string;
+    branch_name: string;
+    status: string;
+    days_in_stock: number;
+    bucket: string;
+    total_cost: string;
+    asking_price: string;
+  }[];
 }
