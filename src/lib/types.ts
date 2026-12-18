@@ -632,3 +632,20 @@ export interface PaystackCheckoutResult {
   order_number: string;
 }
 
+
+export interface InvoiceRegisterRow {
+  id: string;
+  sales_order_id: string;
+  invoice_number: string;
+  order_number: string;
+  customer: string;
+  issued_at: string;
+  due_date: string | null;
+  status: "issued" | "void";
+  currency: string;
+  net_total: string;
+  amount_paid: string;
+  balance_due: string;
+  voided_at: string | null;
+  void_reason: string;
+}

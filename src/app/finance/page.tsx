@@ -11,6 +11,7 @@ import type {
   Customer,
   Expense,
   ExpenseCategory,
+  InvoiceRegisterRow,
   JournalEntry,
   PaginatedResponse,
   Payment,
@@ -19,7 +20,7 @@ import type {
   TrialBalance,
 } from "@/lib/types";
 
-type FinanceTab = "statements" | "payments" | "expenses" | "journals";
+type FinanceTab = "statements" | "invoices" | "payments" | "expenses" | "journals";
 
 export default function FinancePage() {
   const { activeTenantId } = useAuth();
@@ -27,6 +28,10 @@ export default function FinancePage() {
   const [tb, setTb] = useState<TrialBalance | null>(null);
   const [pnl, setPnl] = useState<ProfitAndLoss | null>(null);
   const [bs, setBs] = useState<BalanceSheet | null>(null);
+  const [invoices, setInvoices] = useState<InvoiceRegisterRow[]>([]);
+  const [invoiceOrderId, setInvoiceOrderId] = useState<string | null>(null);
+  const [voidTarget, setVoidTarget] = useState<InvoiceRegisterRow | null>(null);
+  const [voidReason, setVoidReason] = useState("");
   const [payments, setPayments] = useState<Payment[]>([]);
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [categories, setCategories] = useState<ExpenseCategory[]>([]);
@@ -86,7 +91,10 @@ export default function FinancePage() {
 
     async function fetchFinance() {
       try {
-        const [tbD, pnlD, bsD, payR, expR, catR, jeR, brR, custR, ordR] = await Promise.all([
+        const [invR, tbD, pnlD, bsD, payR, expR, catR, jeR, brR, custR, ordR] = await Promise.all([
+          apiRequest<{ results: InvoiceRegisterRow[] }>("/invoicing/invoices/register/").catch(
+            () => ({ results: [] as InvoiceRegisterRow[] })
+          ),
           apiRequest<TrialBalance>("/accounting/reports/trial-balance/"),
           apiRequest<ProfitAndLoss>("/accounting/reports/profit-and-loss/"),
           apiRequest<BalanceSheet>("/accounting/reports/balance-sheet/"),
@@ -104,6 +112,7 @@ export default function FinancePage() {
         ]);
         if (cancelled) return;
         const today = new Date().toISOString().slice(0, 10);
+        setInvoices(invR.results);
         setTb(tbD);
         setPnl(pnlD);
         setBs(bsD);
@@ -171,6 +180,23 @@ export default function FinancePage() {
       reload("Payment receipt recorded and posted to double-entry ledger.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to record payment.");
+    }
+  }
+
+  async function handleVoidInvoice(e: React.FormEvent) {
+    e.preventDefault();
+    if (!voidTarget) return;
+    setError(null);
+    try {
+      await apiRequest(`/invoicing/invoices/${voidTarget.id}/void/`, {
+        method: "POST",
+        body: JSON.stringify({ reason: voidReason }),
+      });
+      setVoidTarget(null);
+      setVoidReason("");
+      reload("Invoice voided and reversing ledger entry posted.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to void invoice.");
     }
   }
 
@@ -320,6 +346,7 @@ export default function FinancePage() {
             {(
               [
                 ["statements", "Trial Balance & Statements"],
+                ["invoices", `Invoices (${invoices.length})`],
                 ["payments", `Payments (${payments.length})`],
                 ["expenses", `Expenses (${expenses.length})`],
                 ["journals", `Journal Entries (${journals.length})`],
@@ -369,6 +396,82 @@ export default function FinancePage() {
                           <td className="text-right mono">{formatMoney(row.debit, currency)}</td>
                           <td className="text-right mono">{formatMoney(row.credit, currency)}</td>
                           <td className="text-right mono"><strong>{formatMoney(row.balance, currency)}</strong></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          )}
+
+          {tab === "invoices" && (
+            <section className="panel">
+              <div className="panel-header">
+                <h2>Invoice Register</h2>
+                <span className="topbar-sub">
+                  Issued when a sales order is confirmed. Issued invoices cannot be edited; void
+                  them to correct.
+                </span>
+              </div>
+              {invoices.length === 0 ? (
+                <div className="empty-state">No invoices issued yet.</div>
+              ) : (
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Invoice #</th>
+                        <th>Customer / Order</th>
+                        <th>Issued / Due</th>
+                        <th>Status</th>
+                        <th className="text-right">Total</th>
+                        <th className="text-right">Paid</th>
+                        <th className="text-right">Balance</th>
+                        <th className="text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {invoices.map((inv) => (
+                        <tr key={inv.id}>
+                          <td className="mono" style={{ fontWeight: 600 }}>{inv.invoice_number}</td>
+                          <td>
+                            <div>{inv.customer}</div>
+                            <div className="topbar-sub mono">{inv.order_number}</div>
+                          </td>
+                          <td>
+                            <div className="mono" style={{ fontSize: 12 }}>{inv.issued_at.slice(0, 10)}</div>
+                            <div className="topbar-sub mono">{inv.due_date ?? "—"}</div>
+                          </td>
+                          <td>
+                            <span className={`badge ${statusTone(inv.status)}`}>{inv.status}</span>
+                            {inv.status === "void" && inv.void_reason && (
+                              <div className="topbar-sub">{inv.void_reason}</div>
+                            )}
+                          </td>
+                          <td className="text-right mono"><strong>{formatMoney(inv.net_total, inv.currency)}</strong></td>
+                          <td className="text-right mono">{formatMoney(inv.amount_paid, inv.currency)}</td>
+                          <td className="text-right mono">{formatMoney(inv.balance_due, inv.currency)}</td>
+                          <td className="text-right">
+                            <div style={{ display: "inline-flex", gap: 6 }}>
+                              <button
+                                type="button"
+                                className="btn btn-secondary btn-sm"
+                                onClick={() => setInvoiceOrderId(inv.sales_order_id)}
+                              >
+                                View
+                              </button>
+                              {inv.status === "issued" && (
+                                <button
+                                  type="button"
+                                  className="btn btn-secondary btn-sm"
+                                  onClick={() => setVoidTarget(inv)}
+                                >
+                                  Void
+                                </button>
+                              )}
+                            </div>
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -589,7 +692,7 @@ export default function FinancePage() {
                 </div>
                 <div className="field">
                   <label>Receipt Number</label>
-                  <input className="input mono" required placeholder="RCP-2026-002" value={paymentForm.receipt_number} onChange={(e) => setPaymentForm({ ...paymentForm, receipt_number: e.target.value })} />
+                  <input className="input mono" placeholder="Leave blank to auto-number (RCT-…)" value={paymentForm.receipt_number} onChange={(e) => setPaymentForm({ ...paymentForm, receipt_number: e.target.value })} />
                 </div>
                 <div className="field">
                   <label>Payment Method</label>
@@ -707,6 +810,39 @@ export default function FinancePage() {
             </div>
           </form>
         </div>
+      )}
+
+      {voidTarget && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true">
+          <form className="modal" onSubmit={handleVoidInvoice}>
+            <div className="modal-header">
+              <h3>Void Invoice · {voidTarget.invoice_number}</h3>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setVoidTarget(null)}>Close</button>
+            </div>
+            <div className="modal-body">
+              <p className="topbar-sub">
+                The invoice stays on record marked void, and a reversing ledger entry is posted.
+                This cannot be undone.
+              </p>
+              <div className="field">
+                <label>Reason</label>
+                <input className="input" required value={voidReason} onChange={(e) => setVoidReason(e.target.value)} />
+              </div>
+            </div>
+            <div className="modal-footer">
+              <button type="button" className="btn btn-secondary" onClick={() => setVoidTarget(null)}>Cancel</button>
+              <button type="submit" className="btn btn-primary">Void Invoice</button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {invoiceOrderId && (
+        <DocumentModal
+          kind="invoice"
+          objectId={invoiceOrderId}
+          onClose={() => setInvoiceOrderId(null)}
+        />
       )}
 
       {receiptPaymentId && (

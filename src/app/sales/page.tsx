@@ -821,7 +821,7 @@ export default function SalesPage() {
                 </div>
                 <div className="field">
                   <label>Order Number</label>
-                  <input className="input mono" required placeholder="SO-2026-002" value={orderForm.order_number} onChange={(e) => setOrderForm({ ...orderForm, order_number: e.target.value })} />
+                  <input className="input mono" placeholder="Leave blank to auto-number (SO-…)" value={orderForm.order_number} onChange={(e) => setOrderForm({ ...orderForm, order_number: e.target.value })} />
                 </div>
                 <div className="field">
                   <label>Active Reservation (Optional)</label>
