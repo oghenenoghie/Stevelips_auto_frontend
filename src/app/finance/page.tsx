@@ -194,7 +194,7 @@ export default function FinancePage() {
       });
       setVoidTarget(null);
       setVoidReason("");
-      reload("Invoice voided and reversing ledger entry posted.");
+      reload("Invoice voided. The record is kept on file.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to void invoice.");
     }
@@ -685,18 +685,18 @@ export default function FinancePage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Customer</label>
-                  <select className="select" required value={paymentForm.customer} onChange={(e) => setPaymentForm({ ...paymentForm, customer: e.target.value })}>
+                  <label htmlFor="finance-f1">Customer</label>
+                  <select id="finance-f1" className="select" required value={paymentForm.customer} onChange={(e) => setPaymentForm({ ...paymentForm, customer: e.target.value })}>
                     {customers.map((c) => <option key={c.id} value={c.id}>{c.full_name}</option>)}
                   </select>
                 </div>
                 <div className="field">
-                  <label>Receipt Number</label>
-                  <input className="input mono" placeholder="Leave blank to auto-number (RCT-…)" value={paymentForm.receipt_number} onChange={(e) => setPaymentForm({ ...paymentForm, receipt_number: e.target.value })} />
+                  <label htmlFor="finance-f2">Receipt Number</label>
+                  <input id="finance-f2" className="input mono" placeholder="Leave blank to auto-number (RCT-…)" value={paymentForm.receipt_number} onChange={(e) => setPaymentForm({ ...paymentForm, receipt_number: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Payment Method</label>
-                  <select className="select" value={paymentForm.payment_method} onChange={(e) => setPaymentForm({ ...paymentForm, payment_method: e.target.value })}>
+                  <label htmlFor="finance-f3">Payment Method</label>
+                  <select id="finance-f3" className="select" value={paymentForm.payment_method} onChange={(e) => setPaymentForm({ ...paymentForm, payment_method: e.target.value })}>
                     <option value="bank_transfer">Bank Transfer</option>
                     <option value="pos">POS Terminal</option>
                     <option value="cash">Cash</option>
@@ -705,12 +705,12 @@ export default function FinancePage() {
                   </select>
                 </div>
                 <div className="field">
-                  <label>Amount (NGN)</label>
-                  <input className="input mono" required value={paymentForm.amount} onChange={(e) => setPaymentForm({ ...paymentForm, amount: e.target.value })} />
+                  <label htmlFor="finance-f4">Amount (NGN)</label>
+                  <input id="finance-f4" className="input mono" required value={paymentForm.amount} onChange={(e) => setPaymentForm({ ...paymentForm, amount: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Allocate to Sales Order (Optional)</label>
-                  <select className="select" value={paymentForm.sales_order} onChange={(e) => setPaymentForm({ ...paymentForm, sales_order: e.target.value })}>
+                  <label htmlFor="finance-f5">Allocate to Sales Order (Optional)</label>
+                  <select id="finance-f5" className="select" value={paymentForm.sales_order} onChange={(e) => setPaymentForm({ ...paymentForm, sales_order: e.target.value })}>
                     <option value="">Unallocated Deposit</option>
                     {orders.filter((o) => o.status !== "cancelled").map((o) => (
                       <option key={o.id} value={o.id}>{o.order_number}</option>
@@ -737,26 +737,26 @@ export default function FinancePage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Category</label>
-                  <select className="select" required value={expenseForm.category} onChange={(e) => setExpenseForm({ ...expenseForm, category: e.target.value })}>
+                  <label htmlFor="finance-f6">Category</label>
+                  <select id="finance-f6" className="select" required value={expenseForm.category} onChange={(e) => setExpenseForm({ ...expenseForm, category: e.target.value })}>
                     {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </select>
                 </div>
                 <div className="field">
-                  <label>Reference #</label>
-                  <input className="input mono" required placeholder="EXP-2026-002" value={expenseForm.reference_number} onChange={(e) => setExpenseForm({ ...expenseForm, reference_number: e.target.value })} />
+                  <label htmlFor="finance-f7">Reference #</label>
+                  <input id="finance-f7" className="input mono" required placeholder="EXP-2026-002" value={expenseForm.reference_number} onChange={(e) => setExpenseForm({ ...expenseForm, reference_number: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Amount (NGN)</label>
-                  <input className="input mono" required value={expenseForm.amount} onChange={(e) => setExpenseForm({ ...expenseForm, amount: e.target.value })} />
+                  <label htmlFor="finance-f8">Amount (NGN)</label>
+                  <input id="finance-f8" className="input mono" required value={expenseForm.amount} onChange={(e) => setExpenseForm({ ...expenseForm, amount: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Vendor</label>
-                  <input className="input" value={expenseForm.vendor_name} onChange={(e) => setExpenseForm({ ...expenseForm, vendor_name: e.target.value })} />
+                  <label htmlFor="finance-f9">Vendor</label>
+                  <input id="finance-f9" className="input" value={expenseForm.vendor_name} onChange={(e) => setExpenseForm({ ...expenseForm, vendor_name: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Description</label>
-                  <input className="input" required value={expenseForm.description} onChange={(e) => setExpenseForm({ ...expenseForm, description: e.target.value })} />
+                  <label htmlFor="finance-f10">Description</label>
+                  <input id="finance-f10" className="input" required value={expenseForm.description} onChange={(e) => setExpenseForm({ ...expenseForm, description: e.target.value })} />
                 </div>
               </div>
             </div>
@@ -777,9 +777,9 @@ export default function FinancePage() {
             </div>
             <div className="modal-body">
               <div className="form-grid">
-                <div className="field"><label>Refund #</label><input className="input mono" required placeholder="REF-2026-001" value={refundForm.refund_number} onChange={(e) => setRefundForm({ ...refundForm, refund_number: e.target.value })} /></div>
-                <div className="field"><label>Amount (NGN)</label><input className="input mono" required value={refundForm.amount} onChange={(e) => setRefundForm({ ...refundForm, amount: e.target.value })} /></div>
-                <div className="field" style={{ gridColumn: "1 / -1" }}><label>Reason</label><input className="input" required value={refundForm.reason} onChange={(e) => setRefundForm({ ...refundForm, reason: e.target.value })} /></div>
+                <div className="field"><label htmlFor="finance-f11">Refund #</label><input id="finance-f11" className="input mono" required placeholder="REF-2026-001" value={refundForm.refund_number} onChange={(e) => setRefundForm({ ...refundForm, refund_number: e.target.value })} /></div>
+                <div className="field"><label htmlFor="finance-f12">Amount (NGN)</label><input id="finance-f12" className="input mono" required value={refundForm.amount} onChange={(e) => setRefundForm({ ...refundForm, amount: e.target.value })} /></div>
+                <div className="field" style={{ gridColumn: "1 / -1" }}><label htmlFor="finance-f13">Reason</label><input id="finance-f13" className="input" required value={refundForm.reason} onChange={(e) => setRefundForm({ ...refundForm, reason: e.target.value })} /></div>
               </div>
             </div>
             <div className="modal-footer">
@@ -799,9 +799,9 @@ export default function FinancePage() {
             </div>
             <div className="modal-body">
               <div className="form-grid">
-                <div className="field"><label>Reversal Entry #</label><input className="input mono" required value={reverseForm.reversal_number} onChange={(e) => setReverseForm({ ...reverseForm, reversal_number: e.target.value })} /></div>
-                <div className="field"><label>Reversal Date</label><input type="date" className="input" required value={reverseForm.reversal_date} onChange={(e) => setReverseForm({ ...reverseForm, reversal_date: e.target.value })} /></div>
-                <div className="field" style={{ gridColumn: "1 / -1" }}><label>Reason</label><input className="input" required value={reverseForm.reason} onChange={(e) => setReverseForm({ ...reverseForm, reason: e.target.value })} /></div>
+                <div className="field"><label htmlFor="finance-f14">Reversal Entry #</label><input id="finance-f14" className="input mono" required value={reverseForm.reversal_number} onChange={(e) => setReverseForm({ ...reverseForm, reversal_number: e.target.value })} /></div>
+                <div className="field"><label htmlFor="finance-f15">Reversal Date</label><input id="finance-f15" type="date" className="input" required value={reverseForm.reversal_date} onChange={(e) => setReverseForm({ ...reverseForm, reversal_date: e.target.value })} /></div>
+                <div className="field" style={{ gridColumn: "1 / -1" }}><label htmlFor="finance-f16">Reason</label><input id="finance-f16" className="input" required value={reverseForm.reason} onChange={(e) => setReverseForm({ ...reverseForm, reason: e.target.value })} /></div>
               </div>
             </div>
             <div className="modal-footer">
@@ -821,12 +821,12 @@ export default function FinancePage() {
             </div>
             <div className="modal-body">
               <p className="topbar-sub">
-                The invoice stays on record marked void, and a reversing ledger entry is posted.
-                This cannot be undone.
+                The invoice stays on record marked void, with your reason and name. This cannot be
+                undone.
               </p>
               <div className="field">
-                <label>Reason</label>
-                <input className="input" required value={voidReason} onChange={(e) => setVoidReason(e.target.value)} />
+                <label htmlFor="finance-f17">Reason</label>
+                <input id="finance-f17" className="input" required value={voidReason} onChange={(e) => setVoidReason(e.target.value)} />
               </div>
             </div>
             <div className="modal-footer">

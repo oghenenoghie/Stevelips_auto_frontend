@@ -667,24 +667,24 @@ export default function SalesPage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Reference Code</label>
-                  <input className="input mono" required placeholder="CUST-2026-002" value={customerForm.reference_code} onChange={(e) => setCustomerForm({ ...customerForm, reference_code: e.target.value })} />
+                  <label htmlFor="sales-f1">Reference Code</label>
+                  <input id="sales-f1" className="input mono" required placeholder="CUST-2026-002" value={customerForm.reference_code} onChange={(e) => setCustomerForm({ ...customerForm, reference_code: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Full Name</label>
-                  <input className="input" required value={customerForm.full_name} onChange={(e) => setCustomerForm({ ...customerForm, full_name: e.target.value })} />
+                  <label htmlFor="sales-f2">Full Name</label>
+                  <input id="sales-f2" className="input" required value={customerForm.full_name} onChange={(e) => setCustomerForm({ ...customerForm, full_name: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Phone</label>
-                  <input className="input" required value={customerForm.phone} onChange={(e) => setCustomerForm({ ...customerForm, phone: e.target.value })} />
+                  <label htmlFor="sales-f3">Phone</label>
+                  <input id="sales-f3" className="input" required value={customerForm.phone} onChange={(e) => setCustomerForm({ ...customerForm, phone: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Email</label>
-                  <input type="email" className="input" value={customerForm.email} onChange={(e) => setCustomerForm({ ...customerForm, email: e.target.value })} />
+                  <label htmlFor="sales-f4">Email</label>
+                  <input id="sales-f4" type="email" className="input" value={customerForm.email} onChange={(e) => setCustomerForm({ ...customerForm, email: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>City</label>
-                  <input className="input" value={customerForm.city} onChange={(e) => setCustomerForm({ ...customerForm, city: e.target.value })} />
+                  <label htmlFor="sales-f5">City</label>
+                  <input id="sales-f5" className="input" value={customerForm.city} onChange={(e) => setCustomerForm({ ...customerForm, city: e.target.value })} />
                 </div>
               </div>
             </div>
@@ -706,32 +706,32 @@ export default function SalesPage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Customer</label>
-                  <select className="select" required value={quoteForm.customer} onChange={(e) => setQuoteForm({ ...quoteForm, customer: e.target.value })}>
+                  <label htmlFor="sales-f6">Customer</label>
+                  <select id="sales-f6" className="select" required value={quoteForm.customer} onChange={(e) => setQuoteForm({ ...quoteForm, customer: e.target.value })}>
                     {customers.map((c) => <option key={c.id} value={c.id}>{c.full_name}</option>)}
                   </select>
                 </div>
                 <div className="field">
-                  <label>Vehicle</label>
-                  <select className="select" required value={quoteForm.vehicle} onChange={(e) => setQuoteForm({ ...quoteForm, vehicle: e.target.value })}>
+                  <label htmlFor="sales-f7">Vehicle</label>
+                  <select id="sales-f7" className="select" required value={quoteForm.vehicle} onChange={(e) => setQuoteForm({ ...quoteForm, vehicle: e.target.value })}>
                     {vehicles.map((v) => <option key={v.id} value={v.id}>{v.stock_number} — {v.year} {v.make} {v.model}</option>)}
                   </select>
                 </div>
                 <div className="field">
-                  <label>Quote Number</label>
-                  <input className="input mono" required placeholder="QT-2026-002" value={quoteForm.quote_number} onChange={(e) => setQuoteForm({ ...quoteForm, quote_number: e.target.value })} />
+                  <label htmlFor="sales-f8">Quote Number</label>
+                  <input id="sales-f8" className="input mono" required placeholder="QT-2026-002" value={quoteForm.quote_number} onChange={(e) => setQuoteForm({ ...quoteForm, quote_number: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Valid Until</label>
-                  <input type="date" className="input" required value={quoteForm.valid_until} onChange={(e) => setQuoteForm({ ...quoteForm, valid_until: e.target.value })} />
+                  <label htmlFor="sales-f9">Valid Until</label>
+                  <input id="sales-f9" type="date" className="input" required value={quoteForm.valid_until} onChange={(e) => setQuoteForm({ ...quoteForm, valid_until: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Unit Price (NGN)</label>
-                  <input className="input mono" required value={quoteForm.unit_price} onChange={(e) => setQuoteForm({ ...quoteForm, unit_price: e.target.value })} />
+                  <label htmlFor="sales-f10">Unit Price (NGN)</label>
+                  <input id="sales-f10" className="input mono" required value={quoteForm.unit_price} onChange={(e) => setQuoteForm({ ...quoteForm, unit_price: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Discount (NGN · &gt;0 requires approval)</label>
-                  <input className="input mono" value={quoteForm.discount_amount} onChange={(e) => setQuoteForm({ ...quoteForm, discount_amount: e.target.value })} />
+                  <label htmlFor="sales-f11">Discount (NGN · &gt;0 requires approval)</label>
+                  <input id="sales-f11" className="input mono" value={quoteForm.discount_amount} onChange={(e) => setQuoteForm({ ...quoteForm, discount_amount: e.target.value })} />
                 </div>
               </div>
             </div>
@@ -753,32 +753,32 @@ export default function SalesPage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Customer</label>
-                  <select className="select" required value={reserveForm.customer} onChange={(e) => setReserveForm({ ...reserveForm, customer: e.target.value })}>
+                  <label htmlFor="sales-f12">Customer</label>
+                  <select id="sales-f12" className="select" required value={reserveForm.customer} onChange={(e) => setReserveForm({ ...reserveForm, customer: e.target.value })}>
                     {customers.map((c) => <option key={c.id} value={c.id}>{c.full_name}</option>)}
                   </select>
                 </div>
                 <div className="field">
-                  <label>Available Vehicle</label>
-                  <select className="select" required value={reserveForm.vehicle} onChange={(e) => setReserveForm({ ...reserveForm, vehicle: e.target.value })}>
+                  <label htmlFor="sales-f13">Available Vehicle</label>
+                  <select id="sales-f13" className="select" required value={reserveForm.vehicle} onChange={(e) => setReserveForm({ ...reserveForm, vehicle: e.target.value })}>
                     {vehicles.map((v) => <option key={v.id} value={v.id}>{v.stock_number} ({v.status}) — {v.year} {v.make} {v.model}</option>)}
                   </select>
                 </div>
                 <div className="field">
-                  <label>Reference #</label>
-                  <input className="input mono" required placeholder="RES-2026-002" value={reserveForm.reference_number} onChange={(e) => setReserveForm({ ...reserveForm, reference_number: e.target.value })} />
+                  <label htmlFor="sales-f14">Reference #</label>
+                  <input id="sales-f14" className="input mono" required placeholder="RES-2026-002" value={reserveForm.reference_number} onChange={(e) => setReserveForm({ ...reserveForm, reference_number: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Expires At</label>
-                  <input type="datetime-local" className="input" required value={reserveForm.expires_at} onChange={(e) => setReserveForm({ ...reserveForm, expires_at: e.target.value })} />
+                  <label htmlFor="sales-f15">Expires At</label>
+                  <input id="sales-f15" type="datetime-local" className="input" required value={reserveForm.expires_at} onChange={(e) => setReserveForm({ ...reserveForm, expires_at: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Deposit Required (NGN)</label>
-                  <input className="input mono" required value={reserveForm.deposit_required} onChange={(e) => setReserveForm({ ...reserveForm, deposit_required: e.target.value })} />
+                  <label htmlFor="sales-f16">Deposit Required (NGN)</label>
+                  <input id="sales-f16" className="input mono" required value={reserveForm.deposit_required} onChange={(e) => setReserveForm({ ...reserveForm, deposit_required: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Deposit Paid (NGN)</label>
-                  <input className="input mono" required value={reserveForm.deposit_paid} onChange={(e) => setReserveForm({ ...reserveForm, deposit_paid: e.target.value })} />
+                  <label htmlFor="sales-f17">Deposit Paid (NGN)</label>
+                  <input id="sales-f17" className="input mono" required value={reserveForm.deposit_paid} onChange={(e) => setReserveForm({ ...reserveForm, deposit_paid: e.target.value })} />
                 </div>
               </div>
             </div>
@@ -801,31 +801,31 @@ export default function SalesPage() {
               <p className="topbar-sub">Choose an existing customer or enter their details here. New customer details are automatically saved to the Customers register when the invoice/order is created.</p>
               <div className="form-grid sales-order-grid">
                 <div className="field">
-                  <label>Existing Customer (Optional)</label>
-                  <select className="select" value={orderForm.customer} onChange={(e) => setOrderForm({ ...orderForm, customer: e.target.value })}>
+                  <label htmlFor="sales-f18">Existing Customer (Optional)</label>
+                  <select id="sales-f18" className="select" value={orderForm.customer} onChange={(e) => setOrderForm({ ...orderForm, customer: e.target.value })}>
                     <option value="">Create customer from details below</option>
                     {customers.map((c) => <option key={c.id} value={c.id}>{c.full_name} · {c.phone}</option>)}
                   </select>
                 </div>
                 {!orderForm.customer && <>
-                  <div className="field"><label>Customer Full Name</label><input className="input" required value={orderForm.customer_name} onChange={(e) => setOrderForm({ ...orderForm, customer_name: e.target.value })} /></div>
-                  <div className="field"><label>Phone Number</label><input className="input" required type="tel" inputMode="tel" value={orderForm.customer_phone} onChange={(e) => setOrderForm({ ...orderForm, customer_phone: e.target.value })} /></div>
-                  <div className="field"><label>Email (Optional)</label><input className="input" type="email" value={orderForm.customer_email} onChange={(e) => setOrderForm({ ...orderForm, customer_email: e.target.value })} /></div>
-                  <div className="field"><label>City (Optional)</label><input className="input" value={orderForm.customer_city} onChange={(e) => setOrderForm({ ...orderForm, customer_city: e.target.value })} /></div>
+                  <div className="field"><label htmlFor="sales-f19">Customer Full Name</label><input id="sales-f19" className="input" required value={orderForm.customer_name} onChange={(e) => setOrderForm({ ...orderForm, customer_name: e.target.value })} /></div>
+                  <div className="field"><label htmlFor="sales-f20">Phone Number</label><input id="sales-f20" className="input" required type="tel" inputMode="tel" value={orderForm.customer_phone} onChange={(e) => setOrderForm({ ...orderForm, customer_phone: e.target.value })} /></div>
+                  <div className="field"><label htmlFor="sales-f21">Email (Optional)</label><input id="sales-f21" className="input" type="email" value={orderForm.customer_email} onChange={(e) => setOrderForm({ ...orderForm, customer_email: e.target.value })} /></div>
+                  <div className="field"><label htmlFor="sales-f22">City (Optional)</label><input id="sales-f22" className="input" value={orderForm.customer_city} onChange={(e) => setOrderForm({ ...orderForm, customer_city: e.target.value })} /></div>
                 </>}
                 <div className="field">
-                  <label>Vehicle</label>
-                  <select className="select" required value={orderForm.vehicle} onChange={(e) => setOrderForm({ ...orderForm, vehicle: e.target.value })}>
+                  <label htmlFor="sales-f23">Vehicle</label>
+                  <select id="sales-f23" className="select" required value={orderForm.vehicle} onChange={(e) => setOrderForm({ ...orderForm, vehicle: e.target.value })}>
                     {vehicles.map((v) => <option key={v.id} value={v.id}>{v.stock_number} ({v.status}) — {v.year} {v.make} {v.model}</option>)}
                   </select>
                 </div>
                 <div className="field">
-                  <label>Order Number</label>
-                  <input className="input mono" placeholder="Leave blank to auto-number (SO-…)" value={orderForm.order_number} onChange={(e) => setOrderForm({ ...orderForm, order_number: e.target.value })} />
+                  <label htmlFor="sales-f24">Order Number</label>
+                  <input id="sales-f24" className="input mono" placeholder="Leave blank to auto-number (SO-…)" value={orderForm.order_number} onChange={(e) => setOrderForm({ ...orderForm, order_number: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Active Reservation (Optional)</label>
-                  <select className="select" value={orderForm.reservation} onChange={(e) => setOrderForm({ ...orderForm, reservation: e.target.value })}>
+                  <label htmlFor="sales-f25">Active Reservation (Optional)</label>
+                  <select id="sales-f25" className="select" value={orderForm.reservation} onChange={(e) => setOrderForm({ ...orderForm, reservation: e.target.value })}>
                     <option value="">None (Direct Sale)</option>
                     {reservations.filter((r) => r.status === "active").map((r) => (
                       <option key={r.id} value={r.id}>{r.reference_number}</option>
@@ -833,12 +833,12 @@ export default function SalesPage() {
                   </select>
                 </div>
                 <div className="field">
-                  <label>Vehicle Price (NGN)</label>
-                  <input className="input mono" required value={orderForm.vehicle_price} onChange={(e) => setOrderForm({ ...orderForm, vehicle_price: e.target.value })} />
+                  <label htmlFor="sales-f26">Vehicle Price (NGN)</label>
+                  <input id="sales-f26" className="input mono" required value={orderForm.vehicle_price} onChange={(e) => setOrderForm({ ...orderForm, vehicle_price: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Discount (NGN)</label>
-                  <input className="input mono" value={orderForm.discount_amount} onChange={(e) => setOrderForm({ ...orderForm, discount_amount: e.target.value })} />
+                  <label htmlFor="sales-f27">Discount (NGN)</label>
+                  <input id="sales-f27" className="input mono" value={orderForm.discount_amount} onChange={(e) => setOrderForm({ ...orderForm, discount_amount: e.target.value })} />
                 </div>
               </div>
             </div>
@@ -859,12 +859,12 @@ export default function SalesPage() {
             </div>
             <div className="modal-body">
               <div className="form-grid">
-                <div className="field"><label>Make</label><input className="input" required value={tradeInForm.make} onChange={(e) => setTradeInForm({ ...tradeInForm, make: e.target.value })} /></div>
-                <div className="field"><label>Model</label><input className="input" required value={tradeInForm.model} onChange={(e) => setTradeInForm({ ...tradeInForm, model: e.target.value })} /></div>
-                <div className="field"><label>Year</label><input type="number" className="input" required value={tradeInForm.year} onChange={(e) => setTradeInForm({ ...tradeInForm, year: e.target.value })} /></div>
-                <div className="field"><label>VIN</label><input className="input mono" required value={tradeInForm.vin} onChange={(e) => setTradeInForm({ ...tradeInForm, vin: e.target.value })} /></div>
-                <div className="field"><label>Mileage</label><input type="number" className="input" value={tradeInForm.mileage} onChange={(e) => setTradeInForm({ ...tradeInForm, mileage: e.target.value })} /></div>
-                <div className="field"><label>Offered Allowance (NGN)</label><input className="input mono" required value={tradeInForm.offered_allowance} onChange={(e) => setTradeInForm({ ...tradeInForm, offered_allowance: e.target.value })} /></div>
+                <div className="field"><label htmlFor="sales-f28">Make</label><input id="sales-f28" className="input" required value={tradeInForm.make} onChange={(e) => setTradeInForm({ ...tradeInForm, make: e.target.value })} /></div>
+                <div className="field"><label htmlFor="sales-f29">Model</label><input id="sales-f29" className="input" required value={tradeInForm.model} onChange={(e) => setTradeInForm({ ...tradeInForm, model: e.target.value })} /></div>
+                <div className="field"><label htmlFor="sales-f30">Year</label><input id="sales-f30" type="number" className="input" required value={tradeInForm.year} onChange={(e) => setTradeInForm({ ...tradeInForm, year: e.target.value })} /></div>
+                <div className="field"><label htmlFor="sales-f31">VIN</label><input id="sales-f31" className="input mono" required value={tradeInForm.vin} onChange={(e) => setTradeInForm({ ...tradeInForm, vin: e.target.value })} /></div>
+                <div className="field"><label htmlFor="sales-f32">Mileage</label><input id="sales-f32" type="number" className="input" value={tradeInForm.mileage} onChange={(e) => setTradeInForm({ ...tradeInForm, mileage: e.target.value })} /></div>
+                <div className="field"><label htmlFor="sales-f33">Offered Allowance (NGN)</label><input id="sales-f33" className="input mono" required value={tradeInForm.offered_allowance} onChange={(e) => setTradeInForm({ ...tradeInForm, offered_allowance: e.target.value })} /></div>
               </div>
             </div>
             <div className="modal-footer">
@@ -884,9 +884,9 @@ export default function SalesPage() {
             </div>
             <div className="modal-body">
               <div className="form-grid">
-                <div className="field"><label>Odometer at Handover</label><input type="number" className="input" value={handoverForm.odometer_at_handover} onChange={(e) => setHandoverForm({ ...handoverForm, odometer_at_handover: e.target.value })} /></div>
-                <div className="field"><label>Keys Handed Over</label><input type="number" className="input" value={handoverForm.keys_handed_over} onChange={(e) => setHandoverForm({ ...handoverForm, keys_handed_over: e.target.value })} /></div>
-                <div className="field" style={{ gridColumn: "1 / -1" }}><label>Acknowledged By (Customer Name)</label><input className="input" required value={handoverForm.acknowledged_by_name} onChange={(e) => setHandoverForm({ ...handoverForm, acknowledged_by_name: e.target.value })} /></div>
+                <div className="field"><label htmlFor="sales-f34">Odometer at Handover</label><input id="sales-f34" type="number" className="input" value={handoverForm.odometer_at_handover} onChange={(e) => setHandoverForm({ ...handoverForm, odometer_at_handover: e.target.value })} /></div>
+                <div className="field"><label htmlFor="sales-f35">Keys Handed Over</label><input id="sales-f35" type="number" className="input" value={handoverForm.keys_handed_over} onChange={(e) => setHandoverForm({ ...handoverForm, keys_handed_over: e.target.value })} /></div>
+                <div className="field" style={{ gridColumn: "1 / -1" }}><label htmlFor="sales-f36">Acknowledged By (Customer Name)</label><input id="sales-f36" className="input" required value={handoverForm.acknowledged_by_name} onChange={(e) => setHandoverForm({ ...handoverForm, acknowledged_by_name: e.target.value })} /></div>
               </div>
               <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
                 <input type="checkbox" checked={handoverForm.customer_acknowledged} onChange={(e) => setHandoverForm({ ...handoverForm, customer_acknowledged: e.target.checked })} />

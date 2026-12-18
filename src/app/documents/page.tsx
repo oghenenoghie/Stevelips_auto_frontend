@@ -351,12 +351,12 @@ export default function DocumentsAndInboxPage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Title</label>
-                  <input className="input" required placeholder="Customs Duty Certificate" value={uploadForm.title} onChange={(e) => setUploadForm({ ...uploadForm, title: e.target.value })} />
+                  <label htmlFor="documents-f1">Title</label>
+                  <input id="documents-f1" className="input" required placeholder="Customs Duty Certificate" value={uploadForm.title} onChange={(e) => setUploadForm({ ...uploadForm, title: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Category</label>
-                  <select className="select" value={uploadForm.category} onChange={(e) => setUploadForm({ ...uploadForm, category: e.target.value, resource_type: e.target.value === "invoice" ? "SalesOrder" : uploadForm.resource_type || "Vehicle", resource_id: "" })}>
+                  <label htmlFor="documents-f2">Category</label>
+                  <select id="documents-f2" className="select" value={uploadForm.category} onChange={(e) => setUploadForm({ ...uploadForm, category: e.target.value, resource_type: e.target.value === "invoice" ? "SalesOrder" : uploadForm.resource_type || "Vehicle", resource_id: "" })}>
                     <option value="customs_duty">Customs Duty</option>
                     <option value="vehicle_image">Vehicle Image</option>
                     <option value="vehicle_title">Vehicle Title</option>
@@ -369,8 +369,8 @@ export default function DocumentsAndInboxPage() {
                   </select>
                 </div>
                 <div className="field">
-                  <label>Attach To</label>
-                  <select
+                  <label htmlFor="documents-f3">Attach To</label>
+                  <select id="documents-f3"
                     className="select"
                     value={uploadForm.resource_type}
                     onChange={(e) => setUploadForm({ ...uploadForm, resource_type: e.target.value, resource_id: "" })}
@@ -383,8 +383,8 @@ export default function DocumentsAndInboxPage() {
                 </div>
                 {uploadForm.resource_type === "SalesOrder" && (
                   <div className="field">
-                    <label>Sales Order</label>
-                    <select className="select" required value={uploadForm.resource_id} onChange={(e) => setUploadForm({ ...uploadForm, resource_id: e.target.value })}>
+                    <label htmlFor="documents-f4">Sales Order</label>
+                    <select id="documents-f4" className="select" required value={uploadForm.resource_id} onChange={(e) => setUploadForm({ ...uploadForm, resource_id: e.target.value })}>
                       <option value="">Select sales order</option>
                       {salesOrders.map((order) => (
                         <option key={order.id} value={order.id}>
@@ -396,8 +396,8 @@ export default function DocumentsAndInboxPage() {
                 )}
                 {uploadForm.resource_type === "Customer" && (
                   <div className="field">
-                    <label>Customer</label>
-                    <select className="select" required value={uploadForm.resource_id} onChange={(e) => setUploadForm({ ...uploadForm, resource_id: e.target.value })}>
+                    <label htmlFor="documents-f5">Customer</label>
+                    <select id="documents-f5" className="select" required value={uploadForm.resource_id} onChange={(e) => setUploadForm({ ...uploadForm, resource_id: e.target.value })}>
                       <option value="">Select customer</option>
                       {customers.map((customer) => (
                         <option key={customer.id} value={customer.id}>
@@ -409,8 +409,8 @@ export default function DocumentsAndInboxPage() {
                 )}
                 {uploadForm.resource_type === "Vehicle" && (
                   <div className="field">
-                    <label>Vehicle</label>
-                    <select className="select" required value={uploadForm.resource_id} onChange={(e) => setUploadForm({ ...uploadForm, resource_id: e.target.value })}>
+                    <label htmlFor="documents-f6">Vehicle</label>
+                    <select id="documents-f6" className="select" required value={uploadForm.resource_id} onChange={(e) => setUploadForm({ ...uploadForm, resource_id: e.target.value })}>
                       <option value="">Select vehicle</option>
                       {vehicles.map((vehicle) => (
                         <option key={vehicle.id} value={vehicle.id}>
@@ -421,8 +421,8 @@ export default function DocumentsAndInboxPage() {
                   </div>
                 )}
                 <div className="field">
-                  <label>File (PDF / JPEG / PNG / WebP, max 15 MB)</label>
-                  <input
+                  <label htmlFor="documents-f7">File (PDF / JPEG / PNG / WebP, max 15 MB)</label>
+                  <input id="documents-f7"
                     type="file"
                     className="input"
                     accept="application/pdf,image/jpeg,image/png,image/webp"
@@ -449,16 +449,16 @@ export default function DocumentsAndInboxPage() {
             </div>
             <div className="modal-body">
               <div className="field">
-                <label>Recipient Email</label>
-                <input type="email" className="input" required value={notifyForm.recipient_email} onChange={(e) => setNotifyForm({ ...notifyForm, recipient_email: e.target.value })} />
+                <label htmlFor="documents-f8">Recipient Email</label>
+                <input id="documents-f8" type="email" className="input" required value={notifyForm.recipient_email} onChange={(e) => setNotifyForm({ ...notifyForm, recipient_email: e.target.value })} />
               </div>
               <div className="field">
-                <label>Subject</label>
-                <input className="input" required value={notifyForm.subject} onChange={(e) => setNotifyForm({ ...notifyForm, subject: e.target.value })} />
+                <label htmlFor="documents-f9">Subject</label>
+                <input id="documents-f9" className="input" required value={notifyForm.subject} onChange={(e) => setNotifyForm({ ...notifyForm, subject: e.target.value })} />
               </div>
               <div className="field">
-                <label>Message Body</label>
-                <textarea className="input" rows={4} required value={notifyForm.body} onChange={(e) => setNotifyForm({ ...notifyForm, body: e.target.value })} />
+                <label htmlFor="documents-f10">Message Body</label>
+                <textarea id="documents-f10" className="input" rows={4} required value={notifyForm.body} onChange={(e) => setNotifyForm({ ...notifyForm, body: e.target.value })} />
               </div>
             </div>
             <div className="modal-footer">

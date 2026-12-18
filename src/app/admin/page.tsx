@@ -280,10 +280,10 @@ export default function AdminPage() {
             </div>
             <div className="modal-body">
               <div className="form-grid">
-                <div className="field"><label>Work Email</label><input type="email" className="input" required value={staffForm.email} onChange={(e) => setStaffForm({ ...staffForm, email: e.target.value })} /></div>
+                <div className="field"><label htmlFor="admin-f1">Work Email</label><input id="admin-f1" type="email" className="input" required value={staffForm.email} onChange={(e) => setStaffForm({ ...staffForm, email: e.target.value })} /></div>
                 <div className="field">
-                  <label>Role</label>
-                  <select className="select" value={staffForm.role} onChange={(e) => setStaffForm({ ...staffForm, role: e.target.value })}>
+                  <label htmlFor="admin-f2">Role</label>
+                  <select id="admin-f2" className="select" value={staffForm.role} onChange={(e) => setStaffForm({ ...staffForm, role: e.target.value })}>
                     <option value="owner">Dealership Owner</option>
                     <option value="branch_manager">Operations Manager</option>
                     <option value="inventory_officer">Inventory / Procurement Officer</option>
@@ -294,8 +294,8 @@ export default function AdminPage() {
                     <option value="auditor">Read-only Auditor</option>
                   </select>
                 </div>
-                <div className="field"><label>First Name</label><input className="input" value={staffForm.first_name} onChange={(e) => setStaffForm({ ...staffForm, first_name: e.target.value })} /></div>
-                <div className="field"><label>Last Name</label><input className="input" value={staffForm.last_name} onChange={(e) => setStaffForm({ ...staffForm, last_name: e.target.value })} /></div>
+                <div className="field"><label htmlFor="admin-f3">First Name</label><input id="admin-f3" className="input" value={staffForm.first_name} onChange={(e) => setStaffForm({ ...staffForm, first_name: e.target.value })} /></div>
+                <div className="field"><label htmlFor="admin-f4">Last Name</label><input id="admin-f4" className="input" value={staffForm.last_name} onChange={(e) => setStaffForm({ ...staffForm, last_name: e.target.value })} /></div>
               </div>
             </div>
             <div className="modal-footer">

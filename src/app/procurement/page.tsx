@@ -599,12 +599,12 @@ export default function ProcurementPage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Name</label>
-                  <input className="input" required value={supplierForm.name} onChange={(e) => setSupplierForm({ ...supplierForm, name: e.target.value })} />
+                  <label htmlFor="procurement-f1">Name</label>
+                  <input id="procurement-f1" className="input" required value={supplierForm.name} onChange={(e) => setSupplierForm({ ...supplierForm, name: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Type</label>
-                  <select className="select" value={supplierForm.supplier_type} onChange={(e) => setSupplierForm({ ...supplierForm, supplier_type: e.target.value })}>
+                  <label htmlFor="procurement-f2">Type</label>
+                  <select id="procurement-f2" className="select" value={supplierForm.supplier_type} onChange={(e) => setSupplierForm({ ...supplierForm, supplier_type: e.target.value })}>
                     <option value="local_dealer">Local Dealer</option>
                     <option value="auction">Auction</option>
                     <option value="importer">Importer</option>
@@ -613,12 +613,12 @@ export default function ProcurementPage() {
                   </select>
                 </div>
                 <div className="field">
-                  <label>Contact Name</label>
-                  <input className="input" value={supplierForm.contact_name} onChange={(e) => setSupplierForm({ ...supplierForm, contact_name: e.target.value })} />
+                  <label htmlFor="procurement-f3">Contact Name</label>
+                  <input id="procurement-f3" className="input" value={supplierForm.contact_name} onChange={(e) => setSupplierForm({ ...supplierForm, contact_name: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Phone</label>
-                  <input className="input" value={supplierForm.phone} onChange={(e) => setSupplierForm({ ...supplierForm, phone: e.target.value })} />
+                  <label htmlFor="procurement-f4">Phone</label>
+                  <input id="procurement-f4" className="input" value={supplierForm.phone} onChange={(e) => setSupplierForm({ ...supplierForm, phone: e.target.value })} />
                 </div>
               </div>
             </div>
@@ -640,28 +640,28 @@ export default function ProcurementPage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Supplier</label>
-                  <select className="select" required value={acqForm.supplier} onChange={(e) => setAcqForm({ ...acqForm, supplier: e.target.value })}>
+                  <label htmlFor="procurement-f5">Supplier</label>
+                  <select id="procurement-f5" className="select" required value={acqForm.supplier} onChange={(e) => setAcqForm({ ...acqForm, supplier: e.target.value })}>
                     {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                   </select>
                 </div>
                 <div className="field">
-                  <label>Vehicle</label>
-                  <select className="select" required value={acqForm.vehicle} onChange={(e) => setAcqForm({ ...acqForm, vehicle: e.target.value })}>
+                  <label htmlFor="procurement-f6">Vehicle</label>
+                  <select id="procurement-f6" className="select" required value={acqForm.vehicle} onChange={(e) => setAcqForm({ ...acqForm, vehicle: e.target.value })}>
                     {vehicles.map((v) => <option key={v.id} value={v.id}>{v.stock_number} — {v.year} {v.make} {v.model}</option>)}
                   </select>
                 </div>
                 <div className="field">
-                  <label>Reference #</label>
-                  <input className="input mono" required placeholder="ACQ-2026-002" value={acqForm.reference_number} onChange={(e) => setAcqForm({ ...acqForm, reference_number: e.target.value })} />
+                  <label htmlFor="procurement-f7">Reference #</label>
+                  <input id="procurement-f7" className="input mono" required placeholder="ACQ-2026-002" value={acqForm.reference_number} onChange={(e) => setAcqForm({ ...acqForm, reference_number: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Acquisition Date</label>
-                  <input type="date" className="input" required value={acqForm.acquisition_date} onChange={(e) => setAcqForm({ ...acqForm, acquisition_date: e.target.value })} />
+                  <label htmlFor="procurement-f8">Acquisition Date</label>
+                  <input id="procurement-f8" type="date" className="input" required value={acqForm.acquisition_date} onChange={(e) => setAcqForm({ ...acqForm, acquisition_date: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Purchase Price (NGN)</label>
-                  <input className="input mono" required value={acqForm.purchase_price} onChange={(e) => setAcqForm({ ...acqForm, purchase_price: e.target.value })} />
+                  <label htmlFor="procurement-f9">Purchase Price (NGN)</label>
+                  <input id="procurement-f9" className="input mono" required value={acqForm.purchase_price} onChange={(e) => setAcqForm({ ...acqForm, purchase_price: e.target.value })} />
                 </div>
               </div>
             </div>
@@ -683,8 +683,8 @@ export default function ProcurementPage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Cost Type</label>
-                  <select className="select" value={costForm.cost_type} onChange={(e) => setCostForm({ ...costForm, cost_type: e.target.value })}>
+                  <label htmlFor="procurement-f10">Cost Type</label>
+                  <select id="procurement-f10" className="select" value={costForm.cost_type} onChange={(e) => setCostForm({ ...costForm, cost_type: e.target.value })}>
                     <option value="shipping">Shipping / Freight</option>
                     <option value="customs_duty">Customs Duty</option>
                     <option value="clearing">Port Clearing</option>
@@ -696,16 +696,16 @@ export default function ProcurementPage() {
                   </select>
                 </div>
                 <div className="field">
-                  <label>Amount (NGN)</label>
-                  <input className="input mono" required value={costForm.amount} onChange={(e) => setCostForm({ ...costForm, amount: e.target.value })} />
+                  <label htmlFor="procurement-f11">Amount (NGN)</label>
+                  <input id="procurement-f11" className="input mono" required value={costForm.amount} onChange={(e) => setCostForm({ ...costForm, amount: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Description</label>
-                  <input className="input" required value={costForm.description} onChange={(e) => setCostForm({ ...costForm, description: e.target.value })} />
+                  <label htmlFor="procurement-f12">Description</label>
+                  <input id="procurement-f12" className="input" required value={costForm.description} onChange={(e) => setCostForm({ ...costForm, description: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Incurred Date</label>
-                  <input type="date" className="input" required value={costForm.incurred_date} onChange={(e) => setCostForm({ ...costForm, incurred_date: e.target.value })} />
+                  <label htmlFor="procurement-f13">Incurred Date</label>
+                  <input id="procurement-f13" type="date" className="input" required value={costForm.incurred_date} onChange={(e) => setCostForm({ ...costForm, incurred_date: e.target.value })} />
                 </div>
               </div>
             </div>
@@ -727,14 +727,14 @@ export default function ProcurementPage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Vehicle</label>
-                  <select className="select" required value={inspForm.vehicle} onChange={(e) => setInspForm({ ...inspForm, vehicle: e.target.value })}>
+                  <label htmlFor="procurement-f14">Vehicle</label>
+                  <select id="procurement-f14" className="select" required value={inspForm.vehicle} onChange={(e) => setInspForm({ ...inspForm, vehicle: e.target.value })}>
                     {vehicles.map((v) => <option key={v.id} value={v.id}>{v.stock_number} — {v.year} {v.make} {v.model}</option>)}
                   </select>
                 </div>
                 <div className="field">
-                  <label>Overall Condition</label>
-                  <select className="select" value={inspForm.overall_condition} onChange={(e) => setInspForm({ ...inspForm, overall_condition: e.target.value })}>
+                  <label htmlFor="procurement-f15">Overall Condition</label>
+                  <select id="procurement-f15" className="select" value={inspForm.overall_condition} onChange={(e) => setInspForm({ ...inspForm, overall_condition: e.target.value })}>
                     <option value="excellent">Excellent</option>
                     <option value="good">Good</option>
                     <option value="fair">Fair</option>
@@ -742,12 +742,12 @@ export default function ProcurementPage() {
                   </select>
                 </div>
                 <div className="field">
-                  <label>Odometer (km)</label>
-                  <input type="number" className="input" value={inspForm.odometer_reading} onChange={(e) => setInspForm({ ...inspForm, odometer_reading: e.target.value })} />
+                  <label htmlFor="procurement-f16">Odometer (km)</label>
+                  <input id="procurement-f16" type="number" className="input" value={inspForm.odometer_reading} onChange={(e) => setInspForm({ ...inspForm, odometer_reading: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Summary Notes</label>
-                  <input className="input" value={inspForm.summary_notes} onChange={(e) => setInspForm({ ...inspForm, summary_notes: e.target.value })} />
+                  <label htmlFor="procurement-f17">Summary Notes</label>
+                  <input id="procurement-f17" className="input" value={inspForm.summary_notes} onChange={(e) => setInspForm({ ...inspForm, summary_notes: e.target.value })} />
                 </div>
               </div>
             </div>
@@ -769,8 +769,8 @@ export default function ProcurementPage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Category</label>
-                  <select className="select" value={findingForm.category} onChange={(e) => setFindingForm({ ...findingForm, category: e.target.value })}>
+                  <label htmlFor="procurement-f18">Category</label>
+                  <select id="procurement-f18" className="select" value={findingForm.category} onChange={(e) => setFindingForm({ ...findingForm, category: e.target.value })}>
                     <option value="mechanical">Mechanical</option>
                     <option value="bodywork">Bodywork</option>
                     <option value="interior">Interior</option>
@@ -780,8 +780,8 @@ export default function ProcurementPage() {
                   </select>
                 </div>
                 <div className="field">
-                  <label>Rating</label>
-                  <select className="select" value={findingForm.condition_rating} onChange={(e) => setFindingForm({ ...findingForm, condition_rating: e.target.value })}>
+                  <label htmlFor="procurement-f19">Rating</label>
+                  <select id="procurement-f19" className="select" value={findingForm.condition_rating} onChange={(e) => setFindingForm({ ...findingForm, condition_rating: e.target.value })}>
                     <option value="pass">Pass</option>
                     <option value="minor_defect">Minor Defect</option>
                     <option value="major_defect">Major Defect</option>
@@ -789,12 +789,12 @@ export default function ProcurementPage() {
                   </select>
                 </div>
                 <div className="field">
-                  <label>Item Name</label>
-                  <input className="input" required placeholder="Engine & Gearbox" value={findingForm.item_name} onChange={(e) => setFindingForm({ ...findingForm, item_name: e.target.value })} />
+                  <label htmlFor="procurement-f20">Item Name</label>
+                  <input id="procurement-f20" className="input" required placeholder="Engine & Gearbox" value={findingForm.item_name} onChange={(e) => setFindingForm({ ...findingForm, item_name: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Est. Repair Cost (NGN)</label>
-                  <input className="input mono" value={findingForm.estimated_repair_cost} onChange={(e) => setFindingForm({ ...findingForm, estimated_repair_cost: e.target.value })} />
+                  <label htmlFor="procurement-f21">Est. Repair Cost (NGN)</label>
+                  <input id="procurement-f21" className="input mono" value={findingForm.estimated_repair_cost} onChange={(e) => setFindingForm({ ...findingForm, estimated_repair_cost: e.target.value })} />
                 </div>
               </div>
             </div>
@@ -816,22 +816,22 @@ export default function ProcurementPage() {
             <div className="modal-body">
               <div className="form-grid">
                 <div className="field">
-                  <label>Vehicle</label>
-                  <select className="select" required value={valForm.vehicle} onChange={(e) => setValForm({ ...valForm, vehicle: e.target.value })}>
+                  <label htmlFor="procurement-f22">Vehicle</label>
+                  <select id="procurement-f22" className="select" required value={valForm.vehicle} onChange={(e) => setValForm({ ...valForm, vehicle: e.target.value })}>
                     {vehicles.map((v) => <option key={v.id} value={v.id}>{v.stock_number} — {v.year} {v.make} {v.model}</option>)}
                   </select>
                 </div>
                 <div className="field">
-                  <label>Market Value (NGN)</label>
-                  <input className="input mono" required value={valForm.market_value} onChange={(e) => setValForm({ ...valForm, market_value: e.target.value })} />
+                  <label htmlFor="procurement-f23">Market Value (NGN)</label>
+                  <input id="procurement-f23" className="input mono" required value={valForm.market_value} onChange={(e) => setValForm({ ...valForm, market_value: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Recommended Asking (NGN)</label>
-                  <input className="input mono" required value={valForm.recommended_asking_price} onChange={(e) => setValForm({ ...valForm, recommended_asking_price: e.target.value })} />
+                  <label htmlFor="procurement-f24">Recommended Asking (NGN)</label>
+                  <input id="procurement-f24" className="input mono" required value={valForm.recommended_asking_price} onChange={(e) => setValForm({ ...valForm, recommended_asking_price: e.target.value })} />
                 </div>
                 <div className="field">
-                  <label>Minimum Selling (NGN)</label>
-                  <input className="input mono" required value={valForm.minimum_selling_price} onChange={(e) => setValForm({ ...valForm, minimum_selling_price: e.target.value })} />
+                  <label htmlFor="procurement-f25">Minimum Selling (NGN)</label>
+                  <input id="procurement-f25" className="input mono" required value={valForm.minimum_selling_price} onChange={(e) => setValForm({ ...valForm, minimum_selling_price: e.target.value })} />
                 </div>
               </div>
             </div>
