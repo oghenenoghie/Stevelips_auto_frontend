@@ -365,16 +365,16 @@ export default function StockRecordsPage() {
                 </h3>
                 <div className="form-grid">
                   <div className="field">
-                    <label>Plate number</label>
-                    <input
+                    <label htmlFor="stockrecords-f1">Plate number</label>
+                    <input id="stockrecords-f1"
                       className="input"
                       value={details.plate_number}
                       onChange={(e) => setDetails({ ...details, plate_number: e.target.value })}
                     />
                   </div>
                   <div className="field">
-                    <label>Number of keys</label>
-                    <input
+                    <label htmlFor="stockrecords-f2">Number of keys</label>
+                    <input id="stockrecords-f2"
                       className="input"
                       type="number"
                       min={0}
@@ -383,8 +383,8 @@ export default function StockRecordsPage() {
                     />
                   </div>
                   <div className="field">
-                    <label>Location (yard, bay, showroom)</label>
-                    <input
+                    <label htmlFor="stockrecords-f3">Location (yard, bay, showroom)</label>
+                    <input id="stockrecords-f3"
                       className="input"
                       value={details.location}
                       onChange={(e) => setDetails({ ...details, location: e.target.value })}
@@ -410,8 +410,8 @@ export default function StockRecordsPage() {
                 )}
                 <form onSubmit={addCost} className="form-grid">
                   <div className="field">
-                    <label>Type</label>
-                    <select
+                    <label htmlFor="stockrecords-f4">Type</label>
+                    <select id="stockrecords-f4"
                       className="select"
                       value={costForm.cost_type}
                       onChange={(e) => setCostForm({ ...costForm, cost_type: e.target.value })}
@@ -424,8 +424,8 @@ export default function StockRecordsPage() {
                     </select>
                   </div>
                   <div className="field">
-                    <label>Description</label>
-                    <input
+                    <label htmlFor="stockrecords-f5">Description</label>
+                    <input id="stockrecords-f5"
                       className="input"
                       required
                       value={costForm.description}
@@ -433,16 +433,16 @@ export default function StockRecordsPage() {
                     />
                   </div>
                   <div className="field">
-                    <label>Vendor</label>
-                    <input
+                    <label htmlFor="stockrecords-f6">Vendor</label>
+                    <input id="stockrecords-f6"
                       className="input"
                       value={costForm.vendor}
                       onChange={(e) => setCostForm({ ...costForm, vendor: e.target.value })}
                     />
                   </div>
                   <div className="field">
-                    <label>Amount ({currency})</label>
-                    <input
+                    <label htmlFor="stockrecords-f7">Amount ({currency})</label>
+                    <input id="stockrecords-f7"
                       className="input"
                       required
                       inputMode="decimal"
@@ -451,8 +451,8 @@ export default function StockRecordsPage() {
                     />
                   </div>
                   <div className="field">
-                    <label>Date (blank = today)</label>
-                    <input
+                    <label htmlFor="stockrecords-f8">Date (blank = today)</label>
+                    <input id="stockrecords-f8"
                       className="input"
                       type="date"
                       value={costForm.incurred_date}
@@ -460,8 +460,8 @@ export default function StockRecordsPage() {
                     />
                   </div>
                   <div className="field">
-                    <label>Invoice / receipt no.</label>
-                    <input
+                    <label htmlFor="stockrecords-f9">Invoice / receipt no.</label>
+                    <input id="stockrecords-f9"
                       className="input"
                       value={costForm.reference}
                       onChange={(e) => setCostForm({ ...costForm, reference: e.target.value })}
@@ -529,8 +529,8 @@ export default function StockRecordsPage() {
                 <h3>History log</h3>
                 <form onSubmit={addHistory} className="form-grid">
                   <div className="field">
-                    <label>Type</label>
-                    <select
+                    <label htmlFor="stockrecords-f10">Type</label>
+                    <select id="stockrecords-f10"
                       className="select"
                       value={historyForm.entry_type}
                       onChange={(e) => setHistoryForm({ ...historyForm, entry_type: e.target.value })}
@@ -543,8 +543,8 @@ export default function StockRecordsPage() {
                     </select>
                   </div>
                   <div className="field">
-                    <label>Date (blank = today)</label>
-                    <input
+                    <label htmlFor="stockrecords-f11">Date (blank = today)</label>
+                    <input id="stockrecords-f11"
                       className="input"
                       type="date"
                       value={historyForm.occurred_on}
@@ -552,8 +552,8 @@ export default function StockRecordsPage() {
                     />
                   </div>
                   <div className="field">
-                    <label>Odometer (km){historyForm.entry_type === "odometer" ? " *" : ""}</label>
-                    <input
+                    <label htmlFor="stockrecords-f12">Odometer (km){historyForm.entry_type === "odometer" ? " *" : ""}</label>
+                    <input id="stockrecords-f12"
                       className="input"
                       type="number"
                       min={0}
@@ -563,8 +563,8 @@ export default function StockRecordsPage() {
                     />
                   </div>
                   <div className="field">
-                    <label>What happened</label>
-                    <input
+                    <label htmlFor="stockrecords-f13">What happened</label>
+                    <input id="stockrecords-f13"
                       className="input"
                       required
                       value={historyForm.description}
@@ -687,8 +687,8 @@ export default function StockRecordsPage() {
           <section className="panel" style={{ padding: 16 }}>
             <div className="form-grid">
               <div className="field">
-                <label>Branch to count</label>
-                <select
+                <label htmlFor="stockrecords-f14">Branch to count</label>
+                <select id="stockrecords-f14"
                   className="select"
                   value={countBranch}
                   onChange={(e) => setCountBranch(e.target.value)}
@@ -778,8 +778,8 @@ export default function StockRecordsPage() {
                   }}
                 >
                   <div className="field">
-                    <label>Stock number, VIN or barcode</label>
-                    <input
+                    <label htmlFor="stockrecords-f15">Stock number, VIN or barcode</label>
+                    <input id="stockrecords-f15"
                       className="input"
                       autoFocus
                       value={scanCode}
